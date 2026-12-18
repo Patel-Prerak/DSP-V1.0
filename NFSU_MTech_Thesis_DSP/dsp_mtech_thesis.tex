@@ -1,0 +1,950 @@
+\documentclass[12pt,a4paper,twoside,openany]{report}
+\setcounter{secnumdepth}{5}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage[normalem]{ulem}
+\usepackage{soul}
+\sethlcolor{yellow}
+\usepackage{adjustbox}
+\usepackage{natbib}
+\usepackage[a4paper,left=1.0in,right=0.7in,top=1.5in,bottom=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage[printonlyused]{acronym}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[hypertexnames=false, colorlinks=true, linkcolor=blue, citecolor=black]{hyperref}
+\usepackage{background}
+\usepackage{pdfpages}
+\sloppy
+\emergencystretch=4em
+\raggedbottom
+
+\backgroundsetup{
+    scale=1,
+    opacity=0.07,
+    angle=0,
+    contents={\includegraphics[width=0.6\paperwidth]{images/nfsu_watermark.png}}
+}
+
+\setcitestyle{aysep={}}
+\setlength\bibhang{0pt}
+
+\definecolor{myblue}{HTML}{000072}
+\definecolor{darkred}{HTML}{d80000}
+\definecolor{darkblue}{HTML}{00003f}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyheadoffset[LE,RO]{5pt}
+\fancyheadoffset[RE,LO]{5pt}
+\fancyhead[LE,RO]{\leftmark}
+\fancyhead[RE,LO]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+\newcommand*\emptypage{\newpage\null\thispagestyle{empty}\newpage}
+
+\begin{document}
+
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+
+% -------------------- TITLE PAGE --------------------
+\begin{titlepage}
+\vspace*{-0.55in}
+\begin{center}
+\includegraphics[width=4.0in,height=1.25in,keepaspectratio]{images/nfsu_logo.png}
+\vspace{0.3cm}\\
+\Large{\textbf{\MakeUppercase{Device Surveillance Platform (DSP)}}}
+
+\vspace{0.4cm}
+Submitted to \\
+\textbf{\textcolor{myblue}{\Large{School of Cyber Security and Digital Forensics}}} \\
+\vspace{0.35cm}
+\Large{For Partial Fulfillment for the Award of the Degree} \\
+\vspace{0.35cm}
+\Large{\textcolor{darkred}{\textbf{MASTER OF TECHNOLOGY}}}\\
+\textbf{\textcolor{myblue}{\Large{Artificial Intelligence and Data Science\\ (Specialization in Cyber Security)}}}\\
+\vspace{0.35cm}
+\large{by} \\
+\vspace{0.3cm}
+\textcolor{darkblue}{\Large{\textbf{Prerak Patel}}\\Enrollment No: \textit{250447007014}}
+
+\vspace{0.55cm}
+\textbf{Under the Supervision of } \\
+\Large{\textcolor{darkblue}{\textbf{Dr. T K Gundoor}}}\\
+Assistant Professor, School of Cyber Security and Digital Forensics, NFSU, Goa Campus
+
+\vspace{0.65cm}
+\textbf{\Large{\textcolor{darkred}{National Forensic Sciences University\\Goa Campus, India.}}}\\
+\vspace{0.35cm}
+\textbf{\Large{December 2026}}
+\end{center}
+\end{titlepage}
+
+\clearpage
+\newgeometry{inner=1.5in,outer=1.0in,top=1.5in,bottom=1in}
+\pagenumbering{gobble}
+
+% -------------------- DECLARATION --------------------
+\clearpage
+\begin{center}
+\vspace*{0.2cm}
+{\LARGE{\textbf{Declaration of Authorship}}}
+\end{center}
+
+\vspace{0.4cm}
+\begin{onehalfspace}
+I, \textbf{\textcolor{myblue}{Prerak Patel}} declare that this thesis, titled ``\textbf{Device Surveillance Platform (DSP)}'' and the work presented herein are my own. I confirm that:
+\begin{itemize}
+\item This work was conducted wholly or mainly during my candidature for the Master of Technology degree at National Forensic Sciences University, Goa Campus.
+\item Any part of this thesis previously submitted for a degree or qualification at this university or another institution has been clearly stated.
+\item All consulted published works have been clearly attributed.
+\item Sources are provided for all quotations, and with the exception of these quotations, this thesis is entirely my own work.
+\item I have acknowledged all primary sources of help.
+\item Where the work builds upon collaborative open benchmarks and standard libraries, my own contributions, system integrations, and empirical evaluations have been clearly specified.
+\end{itemize}
+
+\vspace{0.8cm}
+\par\noindent
+\textbf{Student Signature:}\rule{8cm}{0.4pt}\\[0.5cm]
+\textbf{Date:} \rule{4cm}{0.4pt}
+\end{onehalfspace}
+
+\clearpage
+
+% -------------------- M.TECH CERTIFICATE --------------------
+\clearpage
+\begin{center}
+{\LARGE{\textbf{CERTIFICATE}}}
+\vspace*{1cm}
+\end{center}
+
+\begin{doublespace}
+This is to certify that the thesis entitled, \textbf{``Device Surveillance Platform (DSP)''} submitted by \textbf{\textcolor{myblue}{Prerak Patel}}, Enrollment No. \textcolor{myblue}{250447007014}, in partial fulfillment of the requirements for the award of \textbf{Master of Technology} in \textbf{Artificial Intelligence and Data Science (Specialization in Cyber Security)}, embodies the original work done by him under my supervision.
+
+\vspace{1.5cm}
+\noindent
+\rule{8cm}{0.4pt}\\
+\textbf{\textcolor{myblue}{Dr. T K Gundoor}} \\
+Assistant Professor \\
+School of Cyber Security and Digital Forensics \\
+National Forensic Sciences University, Goa Campus \\
+\textbf{Date:} \underline{\hspace{4cm}}
+\end{doublespace}
+
+\clearpage
+
+% -------------------- FRONT MATTER --------------------
+\pagenumbering{roman}
+\onehalfspacing
+\pagestyle{plain}
+\setcounter{page}{1}
+
+\chapter*{\centering Abstract}
+Mixed local area networks lack a unified, host-only platform combining device visibility, behavioral traffic monitoring, explainable risk triage, and coordinated remediation without mandatory cloud connectivity. To address this gap, this thesis presents the \textbf{Device Surveillance Platform (DSP v1.0)}, a cloud-optional FastAPI and WebSocket system running on a single Host PC. DSP~v1.0 integrates real-only Layer-2/Layer-3 discovery (Scapy ARP, native Windows \texttt{SendARP}, IEEE OUI and Locally Administered Address stealth profiling, 0.35-second 16-port probing, and SSH/HTTP/RTSP/TLS banner checks) with a Dual-Layer Machine Learning funnel (Level~1 Isolation Forest + Level~2 Random Forest and HistGBM ensemble) trained on UNSW-NB15 flows with synthetic IoT-profile augmentation ($N_{\text{test}} = 83{,}082$), per-device Exponential Moving Average (EMA) baselines, 40/60 static--behavioral risk fusion, standards-compliant VLAN~999 containment, SQLite persistence, and agentless PowerShell WinRM (\texttt{Port 5985}) remediation. Evaluations achieve \textbf{0.9642} OvR ROC-AUC (\textbf{77.40\%} multi-class accuracy), a \textbf{4.10$\times$} discovery speedup on a 95-host institutional subnet (\textbf{31.75~s}), live WinRM staging at \textbf{10.31~MB/s}, and \textbf{16/16} passing end-to-end checks. Primary limitations include per-flow training versus per-window live aggregation, low \texttt{DOS/FUZZ} precision ($0.3446$), single-site field testing, and unencrypted HTTP fallback on WinRM Port~5985 outside isolated lab VLANs.
+
+\vspace{0.6cm}
+\noindent\textbf{KEYWORDS:} Device Surveillance Platform, Device Discovery, Behavioral Anomaly Detection, Isolation Forest, Ensemble Learning, SDN Containment, Agentless Remediation, PowerShell WinRM
+
+\clearpage
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Abbreviations}
+\chapter*{Abbreviations}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Abbreviation} & \textbf{Full Form} \\
+\midrule
+ARP / DNS & Address Resolution Protocol / Domain Name System \\
+C2 / DDoS & Command and Control / Distributed Denial of Service \\
+CVE & Common Vulnerabilities and Exposures \\
+DSP & Device Surveillance Platform \\
+EMA & Exponential Moving Average \\
+HistGBM / RF & Histogram-Based Gradient Boosting / Random Forest \\
+IoT / OT & Internet of Things / Operational Technology \\
+LAA / OUI & Locally Administered Address / Organizationally Unique Identifier \\
+OvR ROC-AUC & One-vs-Rest Receiver Operating Characteristic -- Area Under Curve \\
+PCAP & Packet Capture \\
+SDN / VLAN & Software-Defined Networking / Virtual Local Area Network \\
+SMB / WinRM & Server Message Block / Windows Remote Management (Port 5985) \\
+XAI & Explainable Artificial Intelligence \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\addcontentsline{toc}{chapter}{Notations}
+\chapter*{Notations}
+\begin{singlespace}
+\small
+\renewcommand{\arraystretch}{1.28}
+\noindent
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$M_0$ & First octet (most significant byte) of a 48-bit IEEE~802 MAC address \\
+$\mathcal{F}_{\text{LAA}}(\text{MAC})$ & Binary indicator of Locally Administered Address randomization \\
+$N_{\text{train}}, N_{\text{test}}$ & Number of network flow records in training and unseen holdout splits \\
+$\mathbf{x}_i \in \mathbb{R}^{12}$ & Standardized 12-dimensional network telemetry feature vector \\
+$\alpha$ & Exponential Moving Average (EMA) smoothing factor ($\alpha = 0.25$) \\
+$B_t(d, k)$ & Learned baseline expectation for metric $k$ on device $d$ at step $t$ \\
+$s_{\text{iso}}$ & Normalized Level~1 Isolation Forest anomaly score in $[0, 1]$ \\
+$p_{\hat{y}}$ & Maximum predicted Level~2 class probability for label $\hat{y}$ \\
+$S_{\text{shift}}$ & Normalized per-device baseline behavioral shift score in $[0, 100]$ \\
+$R_{\text{static}}$ & Static vulnerability exposure score from ports, CVEs, banners, and stealth ($0$--$100$) \\
+$R_{\text{beh}}$ & Dynamic behavioral risk score from ML anomaly, scope, and baseline shift ($0$--$100$) \\
+$R_{\text{overall}}$ & Fused multi-factor risk index ($0.40 R_{\text{static}} + 0.60 R_{\text{beh}}$) \\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+
+\clearpage
+
+% -------------------- MAIN MATTER --------------------
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyheadoffset[LE,RO]{5pt}
+\fancyheadoffset[RE,LO]{5pt}
+\fancyhead[LE,RO]{\leftmark}
+\fancyhead[RE,LO]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+% ============================================================
+\chapter{Introduction}
+% ============================================================
+
+\section{Background and Context}
+Modern institutional networks across academic laboratories, smart campuses, healthcare wings, and small-to-medium enterprises increasingly operate as converged ecosystems blending desktop workstations with unmanaged Internet of Things (IoT) and Operational Technology (OT) devices such as Internet Protocol (IP) surveillance cameras, biometric access controllers, network printers, smart televisions, and microcontroller sensor nodes \citep{neshenko2019demystifying}. Unlike managed corporate laptops equipped with Endpoint Detection and Response (EDR) agents, heterogeneous IoT/OT appliances run stripped-down embedded firmware where local security agents cannot be installed, default credentials frequently persist, and insecure management services such as Telnet, unauthenticated Real-Time Streaming Protocol (RTSP), and legacy Server Message Block (SMB) remain exposed.
+
+Simultaneously, two operational realities complicate campus and laboratory administration. First, mobile hotspots, Android/iOS endpoints, and wireless access points increasingly employ IEEE~802 Locally Administered Address (LAA) Medium Access Control (MAC) randomization \citep{martin2017mac}, fragmenting static asset inventories and masking unauthorized endpoints under generic vendor profiles. Second, academic computing laboratories require rapid multi-host file distribution, silent software installation, and VirtualBox appliance (\texttt{.ova}) provisioning across dynamic DHCP workstations. Administrators frequently resort to manual USB flash drives because enterprise domain suites demand heavy server infrastructure, while raw SMB Port~445 administrative shares (\texttt{C\$}/\texttt{D\$}) fail routinely under client firewalls, disabled file sharing, and User Account Control (UAC) remote token restrictions.
+
+The \textbf{Device Surveillance Platform (DSP v1.0)} addresses both continuous cyber-surveillance and host-only laboratory operations within a single autonomous FastAPI and WebSocket web platform executing strictly on one Host PC. Rather than relying on intrusive cloud telemetry or brittle agent installations, DSP combines conservative Layer-2/Layer-3 network sensing, dual-layer anomaly and malware classification trained on large-scale flow benchmarks, explainable multi-factor risk scoring, non-disruptive Software-Defined Networking (SDN) quarantine signaling, and PowerShell WinRM (\texttt{Port 5985}) payload staging, silent application deployment, and VirtualBox VM orchestration.
+
+\section{Problem Statement}
+Mixed institutional, campus, and enterprise local area networks lack a unified, cloud-optional, host-only system that connects asset visibility, behavioral traffic monitoring, explainable risk triage, and coordinated response. Specifically, four coupled gaps motivate this work:
+\begin{enumerate}
+\item \textbf{Visibility Gaps and Synthetic Artifacts:} Aggressive scanners destabilize embedded IoT/OT devices, while naive scripts fabricate \texttt{.1} gateways, leak virtual adapters (\texttt{VMnet1}/\texttt{VMnet8}), miss newly joined randomized-MAC (LAA) hosts, or omit service banner and TLS certificate inspection.
+\item \textbf{Lack of Behavioral Packet-Log and Transfer-Rate Detection:} Today, most local networks have no practical tool to continuously inspect suspicious activity by tracking each device's packet logs, connection rates, and data transfer rates over time. Standalone classifiers without per-device baselines either miss zero-day drift or falsely flag normal high-volume devices such as IP cameras.
+\item \textbf{Opaque Alerts Without Explainable Risk Fusion:} Raw classifier labels lack vulnerability context, plain-English remediation guidance, and persistent historical records for incident auditing.
+\item \textbf{Disruptive Containment and Walk-Up Remediation:} Forged ARP/deauth tools violate network standards, while purely manual containment delays response. Furthermore, when a workstation needs an \texttt{.exe}/\texttt{.msi} security patch or recovery script, administrators normally have to physically walk to that PC because legacy SMB Port~445 shares fail under UAC filtering, firewalls, and shifting DHCP leases.
+\end{enumerate}
+
+\section{Proposed Solution}
+To solve these practical problems from a single Host PC without installing heavy endpoint agents or cloud services, we designed and built the \textbf{Device Surveillance Platform (DSP v1.0)}:
+\begin{itemize}
+\item \textbf{Device Recording, Model Training, and Baseline Anomaly Triggering:} DSP continuously discovers every connected device, analyzes live packet logs and data transfer rates, and keeps a persistent record of device profiles, scan snapshots, and traffic history in an embedded SQLite database and per-device memory. Using our Dual-Layer ML models trained on UNSW-NB15 flow telemetry with synthetic IoT-profile augmentation together with per-device Exponential Moving Average (EMA) baselines, the system learns what normal behavior looks like for each endpoint and automatically triggers alerts—plus optional VLAN~999 / Windows Firewall containment—whenever suspicious activity occurs.
+\item \textbf{Direct Host-to-Target Software, Script, and VM Remediation:} Instead of walking to individual PCs to install remediation tools or run recovery scripts, DSP includes a Host-Only PowerShell WinRM (\texttt{Port 5985}) LAN Deploy Manager. From the central Host PC dashboard, an administrator can select one or many target PCs, securely stream \texttt{.exe}/\texttt{.msi} installers, recovery scripts, or VirtualBox \texttt{.ova} images with \texttt{SHA-256} verification, and silently install or execute them remotely.
+\item \textbf{Real-Only Discovery, Banner/TLS Auditing, and Explainable Risk:} \texttt{DeviceDiscoveryEngine} binds strictly to OS routing tables, performs bounded $0.35\text{ s}$ TCP port and SSH/HTTP/RTSP/TLS X.509 banner probing, flags LAA/new MACs, and fuses static exposure (40\%) with behavioral ML risk (60\%) into plain-English XAI advisories with one-click CSV and printable PDF reports.
+\end{itemize}
+
+\section{Research Objectives}
+To address these four gaps from a single Host PC without persistent endpoint agents, this thesis establishes five core objectives:
+\begin{enumerate}
+\item \textbf{Real-Only Asset Discovery and Fingerprinting:} Implement non-disruptive discovery anchored to OS routing tables, concurrent Scapy ARP and native Windows \texttt{SendARP} sweeps, IEEE OUI and bitwise LAA stealth profiling, $0.35\text{ s}$ 16-port probing with SSH/HTTP/RTSP/TLS banner checks, and logical L2 vs.\ measured L3 topology separation.
+\item \textbf{Dual-Layer ML Malware Funnel:} Construct a 12-dimensional traffic feature pipeline uniting an unsupervised Level~1 Isolation Forest anomaly gate with a Level~2 Random Forest + HistGBM ensemble trained on UNSW-NB15 flows with synthetic IoT-profile augmentation.
+\item \textbf{Per-Device Baseline Tracking and Explainable Risk:} Maintain Exponential Moving Average (EMA) per-device baselines ($\alpha = 0.25$) fused with static posture (40\% static / 60\% behavioral), SQLite history persistence (\texttt{HistoryDB}), and offline Local XAI with cloud-optional Gemini advisories.
+\item \textbf{Coordinated Response (Containment and Remediation):} Unify standards-compliant SDN VLAN~999 containment (Dry-Run, threshold auto-policy, optional \texttt{netsh} firewall rules, and Wake-on-LAN) with host-only PowerShell WinRM (\texttt{Port 5985}) remediation and \texttt{.exe}/\texttt{.msi}/\texttt{.ova} deployment. \textit{Scope boundary:} WinRM orchestration targets authorized Windows workstations for patch, script, and lab VM remediation rather than embedded IoT firmware.
+\item \textbf{SOC Interface and Empirical Validation:} Deliver all pipelines through a WebSocket-driven web console with live telemetry timelines and CSV/PDF exports, validated across holdout benchmarks, 95-host institutional discovery, live WinRM transfers, and automated E2E tests.
+\end{enumerate}
+
+The five core objectives and their current completion status are summarized in Table~\ref{tab:objectives-status}, while hardware-dependent extensions (SNMPv3/LLDP switch graphs, raw IoT-23 PCAP retraining, eBPF telemetry, and WinRM-HTTPS stress runs) remain tracked as future work.
+
+\section{Thesis Organization}
+Chapter~2 surveys related work and compares DSP~v1.0 against named network/security tools. Chapter~3 details the architecture, ML funnel, risk fusion, quarantine, WinRM response, and SOC interface. Chapter~4 presents holdout and field evaluations, and Chapter~5 summarizes objectives, limitations, and conclusions.
+
+% ============================================================
+\chapter{Literature Survey}
+% ============================================================
+
+\section{Discovery and Device Fingerprinting}
+Local Ethernet discovery relies on RFC~826 ARP \citep{plummer1982ethernet} to map IPv4 addresses to 48-bit MACs, while active scanners such as \textbf{Nmap} \citep{lyon2009nmap} perform TCP/UDP port and OS stack fingerprinting. Passive tools like \textbf{p0f} \citep{beverly2004robust} and \textbf{Zeek} \citep{paxson1999bro} infer OS and protocol traits without emitting probe bursts, and consumer/API services such as \textbf{Fing} and \textbf{Fingerbank} combine OUI prefixes with DHCP/mDNS signatures. However, \citet{martin2017mac} showed that modern mobile OS privacy extensions set the Locally Administered Address bit ($M_0 \ \& \ \text{0x02} \neq 0$) to randomize MACs, defeating static OUI tables. To classify unmanaged IoT endpoints, \citet{miettinen2017iotsentinel} (\textbf{IoT Sentinel}) and \citet{sivanathan2019classifying} extracted setup packet-header and flow-rate fingerprints, while \citet{bezawada2018behavioral} (\textbf{IoTSense}) and \citet{shahid2018iot} demonstrated behavioral device identification from packet inter-arrival and payload statistics.
+
+\section{Intrusion Datasets and Their Limits}
+\citet{tavallaee2009kdd} exposed severe synthetic redundancies in legacy KDD'99 benchmarks, motivating modern corpora such as \textbf{UNSW-NB15} \citep{moustafa2015unsw} ($175{,}341$ train and $82{,}332$ test flows across Normal and nine attack families), \textbf{IoT-23} \citep{garcia2020iot23}, \textbf{TON\_IoT} \citep{moustafa2021toniot}, and \textbf{CICIoT2023} \citep{neto2023ciciot2023}. Comprehensive surveys by \citet{ring2019survey} and \citet{sarhan2022towards} highlight key weaknesses of UNSW-NB15: steep class imbalance (rare Backdoor/Worm flows), semantic overlap between normal and fuzzer/DoS bursts, and per-flow row semantics that differ from windowed live packet aggregation.
+
+\section{Machine Learning Detection}
+\citet{sommer2010outside} identified why closed-world ML classifiers often struggle in operational networks—high false-positive costs and semantic gaps—while \citet{buczak2016survey} surveyed shallow and ensemble IDS methods. Unsupervised \textbf{Isolation Forest} \citep{liu2008isolation} screens novel outliers in $\mathcal{O}(n)$ time without attack labels. For multi-class tabular flows, \textbf{Random Forests} \citep{breiman2001random}, \textbf{XGBoost} \citep{chen2016xgboost}, and \textbf{LightGBM / HistGBM} \citep{ke2017lightgbm} (implemented in \texttt{scikit-learn} \citep{pedregosa2011scikit}) capture non-linear boundaries; domain-specific IoT systems such as \textbf{N-BaIoT} \citep{meidan2018nbaiot} and \textbf{Kitsune} \citep{mirsky2018kitsune} apply autoencoder ensembles to packet statistics.
+
+\section{Per-Device Baselines and Concept Drift}
+Static global thresholds misclassify high-throughput benign devices (e.g., IP cameras) as floods. \citet{gama2014concept} formalized concept drift adaptation using sliding windows and exponential forgetting, while \citet{meidan2018nbaiot} and \citet{sivanathan2019classifying} demonstrated that per-device behavioral baselines markedly reduce false alarms compared to subnet-wide averages.
+
+\section{Explainability for Security Alerts}
+Black-box classifier outputs cause analyst fatigue \citep{charmet2022explainable}. Model-agnostic \textbf{LIME} \citep{ribeiro2016lime} fits local linear surrogates around individual predictions, and \textbf{SHAP} \citep{lundberg2017shap} computes game-theoretic Shapley feature attributions. In operational SOC workflows, pairing feature-surge ratios with plain-language remediation context translates raw logits into actionable triage.
+
+\section{SDN/NAC Containment and Agentless Remediation}
+\citet{kreutz2015software} and \citet{scotthayward2016survey} formalized SDN control/data-plane separation for programmatic REST enforcement, aligning with NIST Zero Trust Architecture \citep{rose2020zero} over disruptive ARP spoofing. Point tools such as \textbf{PacketFence} enforce switch/RADIUS NAC, \textbf{Wazuh} provides agent-based XDR, and remote-administration tools (\textbf{Ansible}, \textbf{PDQ Deploy}, \textbf{WinRM}) handle host patching—yet none unify IoT-safe discovery, dual-layer ML, explainable risk, VLAN~999 containment, and agentless WinRM remediation in one host-only console.
+
+\section{Summary Tables and Research Gaps}
+Table~\ref{tab:lit-papers} summarizes key peer-reviewed studies across method, dataset, results, and limitations, while Table~\ref{tab:lit-gap} compares DSP~v1.0 against named operational tools.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Key Peer-Reviewed Studies in Discovery, Behavioral ML, XAI, and Containment}
+\label{tab:lit-papers}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} c >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Paper} & \textbf{Year} & \textbf{Method} & \textbf{Dataset} & \textbf{Result} & \textbf{Limitation} \\
+\midrule
+\citet{liu2008isolation} & 2008 & Isolation Forest & Benchmark UCI & $\mathcal{O}(n)$ outlier AUC $>0.90$ & No attack class labels \\
+\citet{moustafa2015unsw} & 2015 & Flow benchmark & UNSW-NB15 & 257k labeled flows & Class imbalance; per-flow rows \\
+\citet{ribeiro2016lime} & 2016 & LIME surrogate & Text / Tabular & Local fidelity explanations & Perturbation cost per alert \\
+\citet{lundberg2017shap} & 2017 & TreeSHAP / Kernel & Tabular & Exact additive attributions & Heavy on large ensembles \\
+\citet{miettinen2017iotsentinel} & 2017 & Setup fingerprint & 27 IoT devices & 81.5\% device-type acc. & Setup-phase only; no ML IDS \\
+\citet{meidan2018nbaiot} & 2018 & Deep autoencoders & N-BaIoT (9 IoT) & $\approx 100\%$ Mirai TPR & One model per device; no XAI \\
+\citet{mirsky2018kitsune} & 2018 & KitNET ensemble & Mirai / Video & Online ROC-AUC $>0.95$ & Unsupervised only; no response \\
+\citet{sivanathan2019classifying} & 2019 & Flow RF classifier & 28 IoT devices & 99.88\% device ID acc. & No malware / containment \\
+\citet{neto2023ciciot2023} & 2023 & RF / DNN / Ada & CICIoT2023 & 33 attacks, 105 IoT & Offline benchmark only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Systematic Feature and Capability Comparison Against Named Network and Security Tools}
+\label{tab:lit-gap}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Capability} & \textbf{Nmap / Fing} & \textbf{Zeek} & \textbf{PacketFence} & \textbf{Wazuh} & \textbf{Proposed DSP v1.0} \\
+\midrule
+OT-Safe Discovery ($\le 0.35$s) & Manual timing / Fing app & Passive only & Switch SNMP / RADIUS & Agent-only & \textbf{0.35s 16-port + SendARP} \\
+LAA Stealth \& Banner/TLS & Nmap scripts only & Passive logs & Partial & No & \textbf{LAA + Silent + Banner/TLS} \\
+Dual-Layer ML + EMA & None & Script rules & None & Rule/SIEM & \textbf{IsoForest + RF/HistGBM + EMA} \\
+Explainable 40/60 Risk & Port list & Flow logs & Posture score & Alert severity & \textbf{Offline XAI + opt.\ Gemini} \\
+Zero-Spoofing Quarantine & None & None & Switch/802.1X & Host firewall & \textbf{VLAN 999 REST + netsh + Dry-Run} \\
+WinRM Remediation Deploy & None & None & None & Agent commands & \textbf{WinRM 5985 + SHA-256 + OVA} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph*{Identified Research Gaps Tied to Objectives.}
+Synthesizing Tables~\ref{tab:lit-papers} and~\ref{tab:lit-gap} reveals five concrete gaps directly addressed by Objectives~1--5: (1) existing scanners (\textbf{Nmap}, \textbf{Fing}) lack conservative 0.35-second IoT-safe defaults paired with LAA stealth and banner/TLS checks (\textit{Obj.~1}); (2) academic IDS prototypes rely on single-stage or offline classifiers without combining zero-day screening and multi-class ensembles (\textit{Obj.~2}); (3) per-device baselining and plain-English XAI alerts are rarely fused with static port/CVE posture or persisted in SQLite (\textit{Obj.~3}); (4) containment and workstation remediation remain siloed between NAC switches and walk-up/SMB scripts rather than unified under SDN VLAN~999 and WinRM (\textit{Obj.~4}); and (5) no host-only console integrates all four stages with live telemetry timelines and CSV/PDF reporting (\textit{Obj.~5}).
+
+% ============================================================
+\chapter{Research Methodology}
+% ============================================================
+
+\section{System Architecture and Design Constraints}
+DSP~v1.0 follows a modular Python FastAPI backend (\texttt{backend/main.py}) communicating over HTTP REST and live WebSockets (\texttt{/ws}) with an asynchronous vanilla HTML/CSS/JavaScript frontend (\texttt{frontend/}) organized around a flat seven-view navigation sidebar (\textit{Core Operations} and \textit{Security \& Analytics}). No external database daemon is required; model parameters serialize via \texttt{joblib}, quarantine policies and states persist atomically through temporary-file replacement (\texttt{.tmp} $\rightarrow$ \texttt{os.replace}), historical devices, scans, and alerts persist in embedded SQLite (\texttt{data/dsp\_history.db} via \texttt{HistoryDB}), and compliance events append strictly to tamper-evident log files.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/fig_dsp_architecture.png}
+\caption{End-to-End Modular Architecture of the Device Surveillance Platform (DSP v1.0)}
+\label{fig:dsp-architecture}
+\end{figure}
+
+Figure~\ref{fig:dsp-architecture} illustrates the three-block workflow connecting host sensing, dual-layer machine learning inference, and operational defense. Every design choice prioritizes three non-negotiable constraints: zero synthetic placeholder devices, non-disruptive OT/IoT probing semantics, and zero persistent client software.
+
+\section{Real-Only Network Discovery and Stealth Profiling}
+\texttt{DeviceDiscoveryEngine} (\texttt{backend/core/discovery.py}) resolves the active local IPv4, subnet mask, and OS default gateway directly from host sockets, \texttt{psutil}, and OS routing tables without assuming \texttt{.1} gateways or injecting synthetic MACs. Asset enumeration combines Scapy Layer-2 ARP sweeps, concurrent native Windows \texttt{SendARP} sweeps (when Scapy/Npcap returns empty), and unicast-filtered OS ARP cache checks across primary and secondary local adapters (including Mobile Hotspot and virtual switches).
+
+\subsection{Conservative Port Audit and Bitwise LAA Stealth Formulation}
+Each discovered host undergoes non-blocking \texttt{select}-batched concurrent TCP \texttt{connect\_ex} interrogation with single-window timeout $\tau = 0.35\text{ s}$ across 16 diagnostic ports covering remote shells (22), web management (80, 443, 8000), Windows file sharing/remote desktop (139, 445, 3389), MQTT IoT telemetry (1883), IP cameras/NVRs (554, 8899, 25001, 34567, 37777, 37810), and network printers (631, 9100), followed by lightweight service banner and TLS X.509 certificate probing (\texttt{probe\_service\_banners()} on ports 22, 80/8080, 554, 443/8443) and rogue/new-MAC join tracking persisted in SQLite. Category inference enforces explicit conflict resolution: default gateways resolve first (95\% confidence), the local surveillance host PC resolves as \texttt{Workstation / PC} (98\%), camera vendors or dedicated RTSP/ONVIF ports trigger \texttt{IP Camera}, while hosts exposing Windows SMB/RDP ports (139, 445, 3389, 5985) or PC chipset vendors (\texttt{Intel}, \texttt{VMware}, \texttt{Dell}, \texttt{HP}, \texttt{Lenovo}) resolve as \texttt{Workstation / PC} ahead of port~8000 so the DSP server itself is never misclassified.
+
+MAC privacy evasion is quantified using the IEEE~802 U/L (Universal/Local) bit check on the first octet $M_0$:
+\begin{equation}
+\mathcal{F}_{\text{LAA}}(\text{MAC}) =
+\begin{cases}
+1, & \text{if } (M_0 \ \& \ \text{0x02}) \neq 0 \quad (\text{LAA / Randomized}), \\
+0, & \text{if } (M_0 \ \& \ \text{0x02}) = 0 \quad (\text{Universal IEEE OUI}).
+\end{cases}
+\label{eq:laa}
+\end{equation}
+If $\mathcal{F}_{\text{LAA}} = 1$, visibility transitions to \texttt{Randomized MAC (Private)}; otherwise, simultaneous occurrence of unregistered OUI, $|P_{\text{open}}| = 0$ (silent host), and missing reverse DNS PTR record classifies the endpoint as a \texttt{Stealth Host}.
+
+\subsection{Honest Layer-2 vs. Layer-3 Topology Modeling}
+To preserve topological fidelity, DSP models all hosts within $\mathcal{N}_{\text{target}}$ under a flat \textbf{Logical Layer-2 Broadcast Domain} anchored beneath the verified OS Default Gateway, explicitly noting that inferring physical switch port chaining requires SNMP/LLDP switch access. For Layer-3 uplink paths leaving the local subnet, \texttt{trace\_l3\_uplink()} executes on-demand bounded ICMP TTL probes (\texttt{tracert -d -h 4 -w 350 8.8.8.8} / \texttt{traceroute -n -m 4 -w 1}) via \texttt{POST /api/topology/trace}, rendering only verified responding routers and authentic timeout markers.
+
+\section{Dual-Layer Machine Learning Engine and Baseline Deviation}
+
+\subsection{Packet-to-Feature 12D Translation Matrix}
+As implemented in \texttt{backend/ml/feature\_extractor.py}, raw packet streams from Scapy \texttt{rdpcap()} (offline \texttt{.pcap}/\texttt{.pcapng}), Scapy \texttt{sniff()} (2--15~s live interface capture with portable OS auto-detection, downloadable \texttt{.pcap} export, and continuous background \textit{Live Watch} rolling timeline graphing), or statistical counters over window $W \ge 1\text{ s}$ (scaled by $60 / W$) map into a 12-dimensional vector $\mathbf{x} \in \mathbb{R}^{12}$ grouped into three behavioral families:
+\begin{enumerate}
+\item \textbf{Traffic Volume Metrics (6):} \texttt{packets\_per\_min} ($x_1$), \texttt{packets\_per\_sec} ($x_2 = N_{\text{pkts}}/W$), \texttt{bytes\_sent\_kb} ($x_3$), \texttt{bytes\_recv\_kb} ($x_4$), mean packet size \texttt{packet\_size\_mean} ($x_5$), and packet size dispersion \texttt{packet\_size\_std} ($x_6$).
+\item \textbf{Communication Topology Metrics (3):} \texttt{connections\_per\_min} ($x_7$), cardinality of distinct target IPs \texttt{unique\_dest\_ips} ($x_8$), and distinct destination ports \texttt{unique\_dest\_ports} ($x_9$).
+\item \textbf{Behavioral Asymmetry Indicators (3):} \texttt{tcp\_udp\_ratio} ($x_{10} = N_{\text{tcp}} / \max(N_{\text{udp}}, 1)$), DNS query rate per minute \texttt{dns\_queries\_rate} ($x_{11}$), and egress asymmetry ratio \texttt{upload\_download\_ratio} ($x_{12} = x_3 / \max(x_4, 1)$).
+\end{enumerate}
+
+\subsection{UNSW-NB15 and Synthetic IoT-Profile Alignment}
+In \texttt{backend/ml/train\_and\_evaluate.py}, real flow records from \texttt{UNSW\_NB15\_training-set.csv} ($175{,}341$ flows) and \texttt{UNSW\_NB15\_testing-set.csv} ($82{,}332$ flows) are harmonized from 45 UNSW attributes into the standardized 12D vector space and mapped across five honest UNSW-derived behavioral classes (\texttt{NORMAL}, \texttt{RECON}, \texttt{DOS/FUZZ}, \texttt{EXPLOIT/GENERIC}, and \texttt{BACKDOOR/WORM}) as detailed in Table~\ref{tab:dataset-map}. Table~\ref{tab:feature-map} documents the exact attribute-to-feature translation, distinguishing direct flow quantities from windowed proxies. Note an explicit methodological boundary: training operates on \textit{per-flow} UNSW-NB15 rows, whereas live Scapy sniffing and PCAP analysis compute \textit{per-window} ($W \ge 1\text{ s}$) aggregates. In particular, the high-importance DNS indicator (\texttt{dns\_queries\_rate}) is derived during training as \texttt{ct\_srv\_dst} scaled by $3.0$ when \texttt{service == dns} (and $0.5$ otherwise). To reinforce rare IoT-like beacon and scan shapes without claiming additional real captures, $3{,}000$ \textbf{synthetic IoT-profile augmentation} samples ($600$ per class, \texttt{seed=42}) are partitioned into $2{,}250$ training samples and $750$ holdout samples ($N_{\text{train}} = 177{,}591$, $N_{\text{test}} = 83{,}082$).
+
+\begin{table}[htbp]
+\centering
+\caption{UNSW-NB15 to 12D Feature Mapping and Live Window Compatibility}
+\label{tab:feature-map}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{DSP 12D Feature} & \textbf{UNSW-NB15 Formula / Mapping} & \textbf{Mapping Type} \\
+\midrule
+\texttt{packets\_per\_sec} & \texttt{rate} if $>0$ else \texttt{(spkts + dpkts) / dur} & Direct \\
+\texttt{packets\_per\_min} & $\texttt{packets\_per\_sec} \times 60$ & Derived \\
+\texttt{bytes\_sent\_kb} / \texttt{recv\_kb} & \texttt{sbytes / 1024} and \texttt{dbytes / 1024} & Direct \\
+\texttt{packet\_size\_mean} & \texttt{(smean + dmean) / 2} & Direct \\
+\texttt{packet\_size\_std} & $0.5|\texttt{smean}-\texttt{dmean}| + \text{clip}(0.01\cdot\texttt{sjit},0,200)$ & Proxy \\
+\texttt{connections\_per\_min} & \texttt{ct\_srv\_src + ct\_src\_ltm} & Proxy \\
+\texttt{unique\_dest\_ips} / \texttt{ports} & \texttt{ct\_dst\_ltm} and \texttt{ct\_src\_dport\_ltm} & Proxy \\
+\texttt{tcp\_udp\_ratio} & $8.0$ (TCP), $0.25$ (UDP), $1.0$ (other) & Proxy \\
+\texttt{dns\_queries\_rate} & $\texttt{ct\_srv\_dst} \times (3.0\text{ if dns else }0.5)$ & Proxy \\
+\texttt{upload\_download\_ratio} & \texttt{sbytes / max(dbytes, 1.0)} & Direct \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Dataset Taxonomic Alignment and Training Split Composition}
+\label{tab:dataset-map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X r}
+\toprule
+\textbf{Class ID} & \textbf{Honest Class Label} & \textbf{Mapped UNSW-NB15 Categories} & \textbf{Test ($N_{\text{test}}$)} \\
+\midrule
+Class 0 & \texttt{NORMAL} & \texttt{Normal} & 37,151 \\
+Class 1 & \texttt{RECON} & \texttt{Reconnaissance}, \texttt{Analysis} & 4,318 \\
+Class 2 & \texttt{DOS/FUZZ} & \texttt{DoS}, \texttt{Fuzzers} & 10,304 \\
+Class 3 & \texttt{EXPLOIT/GENERIC} & \texttt{Exploits}, \texttt{Generic} & 30,149 \\
+Class 4 & \texttt{BACKDOOR/WORM} & \texttt{Backdoor}, \texttt{Shellcode}, \texttt{Worms} & 1,160 \\
+\midrule
+\multicolumn{3}{r}{\textbf{Total Combined Test Holdout (UNSW-NB15 + 750 Synth.\ IoT):}} & \textbf{83,082} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dual-Layer ML Funnel Architecture}
+All incoming feature vectors are normalized via \texttt{StandardScaler} fit exclusively on training data:
+\begin{enumerate}
+\item \textbf{Level 1 Unsupervised Gate (Zero-Day Detector):} An \texttt{IsolationForest} ($n_{\text{estimators}} = 150$, $\text{contamination} = 0.08$, $\text{max\_samples} = 2048$) is fit strictly on normal baseline flows ($y_{\text{train}} = 0$). Given raw decision score $f_{\text{df}}(\mathbf{x})$, the bounded anomaly score $s_{\text{iso}} \in [0, 1]$ is derived via:
+\begin{equation}
+s_{\text{iso}}(\mathbf{x}) = \text{clip}\big(0.5 - 2.2 \cdot f_{\text{df}}(\mathbf{x}),\ 0.0,\ 1.0\big).
+\label{eq:iso-score}
+\end{equation}
+An anomaly is flagged when the tree forest outputs $-1$ or $s_{\text{iso}} \ge 0.55$, subject to a false-positive calibration guard in live inference: if Level~2 predicts \texttt{NORMAL} with confidence $\ge 70\%$ and $s_{\text{iso}} < 0.68$, the host is retained as normal.
+\item \textbf{Level 2 Supervised Malware Classifier:} A soft-voting ensemble (\texttt{VotingClassifier}, weights $[1.0,\ 1.5]$) combines a \texttt{RandomForestClassifier} ($200$ trees, $\text{max\_depth} = 24$, $\text{min\_samples\_leaf} = 2$) with a \texttt{HistGradientBoostingClassifier} ($\text{max\_iter} = 300$, $\text{max\_depth} = 12$, learning rate $\eta = 0.08$). Soft probability averaging outputs both predicted class $\hat{y}$ and full five-class probability distribution $P(y = c \mid \mathbf{x})$.
+\end{enumerate}
+
+Algorithm~\ref{alg:decision-path} summarizes the full end-to-end decision path uniting Level~1, Level~2, EMA baseline updates, and 40/60 risk fusion.
+
+\begin{algorithm}[htbp]
+\caption{End-to-End Behavioral Decision Path (L1 $\rightarrow$ L2 $\rightarrow$ EMA $\rightarrow$ Risk Fusion)}
+\label{alg:decision-path}
+\begin{algorithmic}[1]
+\Require 12D window vector $\mathbf{x}_t$ for device $d$, static posture $R_{\text{static}}(d)$, auto-quarantine policy $\mathcal{P}$
+\Ensure Classification $(\hat{y}, p)$, updated baseline $B_t(d)$, overall risk $R_{\text{overall}}$, alert/containment action
+\State Scale $\tilde{\mathbf{x}}_t \leftarrow \text{StandardScaler}(\mathbf{x}_t)$; compute Level~1 score $s_{\text{iso}}$ and $\text{pred}_1 \in \{+1, -1\}$
+\State Compute Level~2 ensemble probabilities $\mathbf{p} = \text{VotingClassifier}(\tilde{\mathbf{x}}_t)$ and $\hat{y} = \arg\max_c p_c$
+\State Set $\text{anom} \leftarrow (\text{pred}_1 = -1 \lor s_{\text{iso}} \ge 0.55)$; if $\hat{y} = \text{NORMAL} \land p_{\hat{y}} \ge 0.70 \land s_{\text{iso}} < 0.68$, set $\text{anom} \leftarrow \text{False}$
+\If{$\hat{y} = \text{NORMAL} \land \neg\text{anom}$}
+    \State Update EMA baseline $B_t(d, k) \leftarrow (1 - \alpha)B_{t-1}(d, k) + \alpha x_{t,k}$ ($\alpha = 0.25$)
+\Else
+    \State Freeze baseline $B_t(d) \leftarrow B_{t-1}(d)$ and compute surge ratios $x_{t,k} / B_{t-1}(d,k)$
+\EndIf
+\State Compute $R_{\text{beh}}$ from $(s_{\text{iso}}, \hat{y}, p_{\hat{y}})$ and $R_{\text{overall}} = \min(100, 0.40 R_{\text{static}} + 0.60 R_{\text{beh}})$
+\If{$R_{\text{overall}} \ge \mathcal{P}.\text{threshold}$ and $\mathcal{P}.\text{auto\_quarantine}$} Trigger VLAN~999 (and optional \texttt{netsh}) isolation \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Per-Device EMA Baseline Engine}
+Implemented in \texttt{backend/ml/baseline\_engine.py}, the baseline module maintains device-specific rolling expectations seeded from five category priors (\texttt{IP Camera}, \texttt{Smart TV}, \texttt{Router / Gateway}, \texttt{Workstation / PC}, \texttt{IoT Sensor}) across five core operational indicators (\texttt{packets\_per\_min}, \texttt{connections\_per\_min}, \texttt{unique\_dest\_ips}, \texttt{unique\_dest\_ports}, \texttt{bytes\_sent\_kb}). To resist baseline poisoning attacks, Exponential Moving Average updates ($\alpha = 0.25$) execute \textbf{only} when traffic is classified as \texttt{NORMAL} and non-anomalous:
+\begin{equation}
+B_t(d, k) =
+\begin{cases}
+(1 - \alpha)\,B_{t-1}(d, k) + \alpha\,x_{t,k}, & \text{if } \hat{y} = \text{NORMAL} \ \land \ \neg\text{is\_anomalous}, \\
+B_{t-1}(d, k), & \text{otherwise}.
+\end{cases}
+\label{eq:ema}
+\end{equation}
+For each indicator $k$, the deviation ratio $\rho_k = x_{t,k} / \max(B_t(d,k), 1.0)$ triggers human-readable XAI alerts whenever $\rho_k \ge 3.0$. The maximum ratio $\rho_{\max} = \max_k \rho_k$ yields a normalized behavioral shift score:
+\begin{equation}
+S_{\text{shift}} = \min\!\Big(100.0,\ \max\big(0.0,\ (\rho_{\max} - 1.0) \cdot 12.5\big)\Big).
+\label{eq:shift}
+\end{equation}
+
+\section{Multi-Factor Risk Fusion, Explainable AI, and SDN Quarantine}
+\subsection{Dual-Factor Risk Equations}
+DSP~v1.0 separates static exposure posture from real-time behavioral inference (\texttt{backend/core/risk\_engine.py} and \texttt{backend/ml/dual\_layer\_funnel.py}). Static risk $R_{\text{static}} \in [0, 100]$ accumulates port penalties (Telnet~23: $+35$, FTP~21: $+20$, RDP~3389: $+18$, RTSP~554: $+12$, SMB~445: $+12$, NetBIOS~139: $+10$, HTTP~80: $+8$), matched embedded CVEs (e.g., Dahua \texttt{CVE-2021-33044}, Hikvision \texttt{CVE-2021-36260}, CP~Plus \texttt{CVE-2022-30563}, TP-Link \texttt{CVE-2023-1389}), and a $+20.0$ penalty when stealth visibility flags apply. Behavioral risk $R_{\text{beh}} \in [0, 100]$ aggregates ML anomaly intensity, fan-out scanning breadth, EMA behavioral shift, and malicious class boost:
+\begin{equation}
+\begin{aligned}
+R_{\text{beh}} = \min\!\Bigg(100.0,\ & 35.0\,s_{\text{iso}} + \min\!\left(35.0,\ 18.0\frac{x_8}{25} + 17.0\frac{x_9}{50}\right) \\
+& + \min(30.0,\ 0.30\,S_{\text{shift}}) + 25.0\,p_{\hat{y}}\,\mathbb{1}[\hat{y} \neq \text{NORMAL}]\Bigg).
+\end{aligned}
+\label{eq:rbeh}
+\end{equation}
+Overall risk fuses static posture (40\%) and behavioral threat telemetry (60\%):
+\begin{equation}
+R_{\text{overall}} = \min\!\big(100.0,\ 0.40\,R_{\text{static}} + 0.60\,R_{\text{beh}}\big),
+\label{eq:roverall}
+\end{equation}
+mapping endpoints into \texttt{Low} ($<30$), \texttt{Medium} ($\lbrack 30, 55)$), \texttt{High} ($\lbrack 55, 75)$), and \texttt{Critical} ($\ge 75$) risk bands. Cloud-optional Gemini advisories were disabled in all evaluations, falling back to the deterministic local XAI engine.
+
+\subsection{Ethical SDN VLAN 999 Isolation, Active Policy, and Persistence}
+The quarantine controller replaces disruptive packet-spoofing blocks with thread-safe VLAN~999 sinkhole reassignment. Each quarantine or restore call checks duplicate state under a mutex lock, executes either simulated Dry-Run transitions or authenticated SDN REST calls (with optional Windows \texttt{netsh} IP blocking and threshold-based Auto-Quarantine), commits state atomically, and appends an immutable entry to the compliance audit log. Wake-on-LAN (\texttt{UDP:9}) recovery and embedded SQLite persistence with CSV/PDF exports complete the response and audit pipeline.
+
+\section{Agentless Host-Only WinRM Remediation}
+The host-only LAN deployment manager replaces brittle SMB Port~445 file shares with parallel PowerShell Remoting (\texttt{WinRM} Port~5985 \texttt{PSSession}) orchestration across authorized Windows workstations. An administrator can discover WinRM-ready targets (with mDNS/DNS DHCP lease resolution), stage \texttt{.exe}/\texttt{.msi} remediation installers, recovery scripts, or VirtualBox \texttt{.ova} appliances with \texttt{SHA-256} verification, and execute silent remote installations without walking to individual machines.
+
+\subsection{WinRM Security and Threat Model}
+Because remote remediation grants administrative reach over target workstations, DSP~v1.0 bounds its WinRM subsystem under an explicit laboratory threat model:
+\begin{itemize}
+\item \textbf{Service Account and UAC Boundary:} Client onboarding provisions a dedicated local administrator account restricted strictly to isolated lab/remediation VLANs with rotated credentials.
+\item \textbf{Firewall and Transport Exposure:} Onboarding opens TCP Port~5985 on the local subnet. Under \texttt{Auto} authentication in the isolated lab, sessions may fall back from \texttt{Negotiate} to \texttt{Basic} over HTTP (Port~5985), which is unencrypted and relies on subnet isolation; production deployments require WinRM over \textbf{HTTPS (Port~5986)} with internal PKI/TLS certificates.
+\end{itemize}
+
+\section{Security Operations Center Interface}
+The backend serves a lightweight offline-capable web console over REST and WebSockets. Figures~\ref{fig:ui-dashboard} and~\ref{fig:ui-forensics} show the live dashboard and the per-endpoint Explainable AI forensics modal (with sensitive hostnames, IPs, MACs, and branding anonymized).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/fig_dashboard_overview.png}
+\caption{Anonymized DSP~v1.0 SOC Dashboard Overview (121 Endpoints and Pipeline Cascade)}
+\label{fig:ui-dashboard}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{images/fig_device_forensics_modal.png}
+\caption{Per-Endpoint Device Forensics XAI Modal Displaying Findings, Probabilities, Quarantine, and WoL Controls}
+\label{fig:ui-forensics}
+\end{figure}
+
+% ============================================================
+\chapter{Results and Analysis}
+% ============================================================
+
+\section{Experimental Setup and Hardware Testbeds}
+Evaluations in Sections~4.2--4.4 were executed on \textbf{Host~A} (8-core Windows~11, 15.8~GB RAM) and \textbf{Host~B} (Intel Core \texttt{i7-13700}, 15.77~GB RAM, 1~Gbps NIC; \textbf{primary headline source}) using the identical $N_{\text{train}} = 177{,}591$ and $N_{\text{test}} = 83{,}082$ corpus. Field validation (Section~4.6) was conducted on a single institutional campus subnet (\texttt{172.30.100.0/24}).
+
+\section{Dual-Layer ML Evaluation on UNSW-NB15 + Synthetic IoT Corpus (Host B Primary)}
+Training the Dual-Layer ML Funnel on $N_{\text{train}} = 177{,}591$ flows completed in \textbf{21.93~seconds} on Host~B (\textbf{41.04~s} on Host~A), achieving \textbf{0.0559~ms} per-flow inference latency on Host~B (\textbf{0.0763~ms} on Host~A).
+
+\begin{table}[htbp]
+\centering
+\caption{Level 1 Gate and Level 2 Ensemble Holdout Performance — Host B Primary ($N_{\text{test}} = 83{,}082$)}
+\label{tab:ml-overall}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{Stage} & \textbf{Model Configuration} & \textbf{Evaluation Metric} & \textbf{Host B Value} \\
+\midrule
+Level 1 Gate & Isolation Forest (150 trees, $\tau_{\text{iso}}=0.55$) & Pure $\tau_{\text{iso}}=0.55$ Prec.\ / Rec. & 0.8973 / 0.6095 (F1 0.7259) \\
+ & & Hybrid (\texttt{pred==-1 OR} $\ge 0.55$) & 0.8875 / 0.6641 (F1 0.7597) \\
+ & & Binary ROC-AUC & 0.7638 \\
+\midrule
+Level 2 Ensemble & RF (200, d=24) + HistGBM (300, lr 0.08) & Multi-Class Accuracy & 0.7740 (77.40\%) \\
+ & & Weighted Prec.\ / Rec. & 0.8106 / 0.7740 \\
+ & & Weighted F1 / Macro F1 & 0.7854 / 0.6172 \\
+ & & \textbf{OvR Weighted ROC-AUC} & \textbf{0.9642} \\
+ & & 5-Fold CV Weighted F1 & $0.7891 \pm 0.0033$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:ml-overall} summarizes aggregate Host~B metrics. Under the hybrid decision rule (\texttt{pred == -1 OR} $s_{\text{iso}} \ge 0.55$), Level~1 attains $88.75\%$ anomaly precision and $66.41\%$ recall ($F_1 = 0.7597$) without attack labels, while Level~2 achieves \textbf{0.9642} One-vs-Rest weighted ROC-AUC and stable five-fold CV ($0.7891 \pm 0.0033$).
+
+\subsection{Per-Class Discrimination and Confusion Matrix Analysis (Host B)}
+Table~\ref{tab:per-class} and Table~\ref{tab:confusion-matrix} report Host~B per-class metrics and exact confusion counts matching Figure~\ref{fig:confusion-matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-Class Holdout Metrics — Host B Primary ($N_{\text{test}} = 83{,}082$)}
+\label{tab:per-class}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Honest Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Holdout Support} \\
+\midrule
+\texttt{NORMAL} & 0.9462 & 0.7548 & 0.8397 & 37,151 \\
+\texttt{RECON} & 0.6852 & 0.7128 & 0.6988 & 4,318 \\
+\texttt{DOS/FUZZ} & 0.3434 & 0.4578 & 0.3924 & 10,304 \\
+\texttt{EXPLOIT/GENERIC} & 0.8442 & 0.9299 & 0.8850 & 30,149 \\
+\texttt{BACKDOOR/WORM} & 0.2130 & 0.3681 & 0.2698 & 1,160 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Observed 5$\times$5 Holdout Confusion Matrix — Host B Primary (Matches Fig.~\ref{fig:confusion-matrix})}
+\label{tab:confusion-matrix}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{True $\backslash$ Predicted} & \texttt{NORMAL} & \texttt{RECON} & \texttt{DOS/FUZZ} & \texttt{EXPLOIT} & \texttt{BACKDOOR} \\
+\midrule
+\texttt{NORMAL} & \textbf{28,043} & 502 & 7,633 & 909 & 64 \\
+\texttt{RECON} & 69 & \textbf{3,078} & 247 & 796 & 128 \\
+\texttt{DOS/FUZZ} & 1,307 & 382 & \textbf{4,717} & 3,135 & 763 \\
+\texttt{EXPLOIT/GENERIC} & 208 & 425 & 856 & \textbf{28,037} & 623 \\
+\texttt{BACKDOOR/WORM} & 11 & 105 & 284 & 333 & \textbf{427} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inspection of Table~\ref{tab:confusion-matrix} shows that out of $1{,}160$ true \texttt{BACKDOOR/WORM} flows, only 11 records were falsely dismissed as \texttt{NORMAL} (a $0.95\%$ false-negative escape rate into benign traffic), while inter-attack overlap occurred predominantly against \texttt{EXPLOIT/GENERIC} ($333$) and \texttt{DOS/FUZZ} ($284$). Similarly, \texttt{EXPLOIT/GENERIC} ($F_1 = 0.8850$) and \texttt{NORMAL} ($F_1 = 0.8397$, precision $0.9462$) show high reliability, whereas \texttt{Normal}-to-\texttt{DOS/FUZZ} overlap ($7{,}633$ flows) depresses \texttt{DOS/FUZZ} precision ($0.3434$).
+
+\subsection{Random Forest Feature Importance Analysis}
+Figure~\ref{fig:feature-importance} ranks all 12 normalized behavioral predictors from the Host~B Random Forest classifier: \texttt{dns\_queries\_rate} ($16.04\%$) and \texttt{upload\_download\_ratio} ($15.82\%$) contribute over $31\%$ of combined Gini split importance, followed by \texttt{packets\_per\_sec} ($10.91\%$) and \texttt{bytes\_sent\_kb} ($10.82\%$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{images/fig_confusion_matrix.png}
+\caption{Level 2 Holdout Confusion Matrix Heatmap — Host B ($N_{\text{test}} = 83{,}082$)}
+\label{fig:confusion-matrix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/fig_feature_importance.png}
+\caption{Random Forest 12D Behavioral Feature Importance Ranking — Host B}
+\label{fig:feature-importance}
+\end{figure}
+
+\section{Comparative Model Ablation and Level 1 Sensitivity Study}
+To evaluate whether DSP's weighted \texttt{RF+HistGBM} ensemble justifies its complexity over simpler baselines trained in this work on the identical $177{,}591$ / $83{,}082$ split, seven configurations were benchmarked across Host~A and Host~B (Table~\ref{tab:model-ablation} and Figure~\ref{fig:model-comparison}).
+
+\begin{table}[htbp]
+\centering
+\caption{Seven-Model Benchmark Across Host~A and Host~B — Baselines (This Work, $N_{\text{test}} = 83{,}082$)}
+\label{tab:model-ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{1.2cm}}
+\toprule
+\textbf{Model (This Work)} & \textbf{Acc (A/B)} & \textbf{W-F1 (A/B)} & \textbf{AUC (A/B)} & \textbf{Bk-Rec (A/B)} & \textbf{Inf~B(ms)} & \textbf{Tr.~B} \\
+\midrule
+Logistic Regression & 0.5946 / 0.5941 & 0.5923 / 0.5916 & 0.8561 / 0.8560 & 0.1302 / 0.1302 & 0.0003 & 6.11~s \\
+Decision Tree (d=24) & 0.7559 / 0.7565 & 0.7692 / 0.7695 & 0.8911 / 0.8913 & 0.3647 / 0.3690 & 0.0004 & 1.33~s \\
+MLP Neural Net (64--32) & 0.7446 / 0.7446 & 0.7466 / 0.7466 & 0.9492 / 0.9492 & 0.2043 / 0.2043 & 0.0016 & 42.60~s \\
+Random Forest (200) & 0.7723 / 0.7717 & 0.7871 / 0.7861 & 0.9610 / 0.9606 & 0.3974 / 0.3974 & 0.0090 & 4.81~s \\
+HistGBM (300 iter) & 0.7730 / 0.7733 & 0.7849 / 0.7873 & 0.9636 / 0.9639 & 0.3819 / 0.3897 & 0.0506 & 11.68~s \\
+\textbf{DSP Voting Ensemble} & \textbf{0.7740 / 0.7740} & \textbf{0.7874 / 0.7854} & \textbf{0.9641 / 0.9642} & 0.3948 / 0.3681 & 0.0536 & \textbf{21.93~s} \\
+Class-Balanced Ablation & 0.7241 / 0.7253 & 0.7674 / 0.7684 & 0.9603 / 0.9602 & \textbf{0.7543 / 0.8000} & 0.0533 & 23.15~s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{images/fig_model_comparison.png}
+\caption{Holdout Performance Comparison Across Seven Model Architectures and \texttt{BACKDOOR/WORM} Ablation (Host B)}
+\label{fig:model-comparison}
+\end{figure}
+
+Two key insights emerge from Table~\ref{tab:model-ablation}:
+\begin{enumerate}
+\item \textbf{Superiority of Heterogeneous Soft-Voting Ensemble:} Linear Logistic Regression struggles on non-linear decision boundaries (59.41\% accuracy, 13.02\% \texttt{BACKDOOR/WORM} recall on Host~B), and a single Decision Tree trails ensembles in OvR ROC-AUC (0.8913). Combining Random Forest with HistGBM in the \textbf{DSP Voting Ensemble} yields peak accuracy (\textbf{77.40\%}) and peak OvR ROC-AUC (\textbf{0.9642}) at $0.0536\text{--}0.0559\text{ ms/flow}$ on Host~B.
+\item \textbf{Precision--Recall Trade-off Under Cost-Sensitive Balancing:} Setting \texttt{class\_weight="balanced"} raises \texttt{BACKDOOR/WORM} recall from \textbf{36.81\%} to \textbf{80.00\%} on Host~B, at the cost of increased false positives from \texttt{NORMAL} and \texttt{DOS/FUZZ} (reducing overall accuracy to 72.53\%). DSP therefore retains the unweighted ensemble for clean global triage alongside the Level~1 gate and EMA surge alerts.
+\end{enumerate}
+
+\subsection{Multi-Class ROC Discrimination and Level 1 Threshold Sweep (Host B)}
+Evaluating one-vs-rest ROC curves (Figure~\ref{fig:roc-l1-sweep}a) confirms strong class separability: \texttt{EXPLOIT/GENERIC} reaches AUC $= 0.983$, \texttt{NORMAL} reaches AUC $= 0.977$, \texttt{RECON} reaches AUC $= 0.976$, and minority \texttt{BACKDOOR/WORM} reaches AUC $= 0.958$, while \texttt{DOS/FUZZ} overlap bounds AUC at $0.860$.
+
+\begin{table}[htbp]
+\centering
+\caption{Level 1 Unsupervised Isolation Forest Cutoff ($\tau_{\text{iso}}$) Sensitivity — Host B}
+\label{tab:l1-sweep}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Cutoff $\tau_{\text{iso}}$} & \textbf{Bin. Acc.} & \textbf{Precision} & \textbf{Recall} & \textbf{Bin. F1} & \textbf{FPR} & \textbf{Backdoor Catch} \\
+\midrule
+0.35 & 0.7402 & 0.7987 & 0.7086 & 0.7510 & 0.2208 & \textbf{0.7586} (75.86\%) \\
+0.45 & 0.7590 & 0.8552 & 0.6791 & 0.7571 & 0.1421 & 0.7534 (75.34\%) \\
+0.50 & \textbf{0.7678} & 0.8875 & 0.6641 & \textbf{0.7597} & 0.1041 & 0.7319 (73.19\%) \\
+\textbf{0.55 (DSP)} & 0.7455 & 0.8973 & 0.6095 & 0.7259 & 0.0862 & 0.6836 (68.36\%) \\
+0.65 & 0.6530 & 0.9344 & 0.4005 & 0.5606 & 0.0348 & 0.2595 (25.95\%) \\
+0.75 & 0.6033 & \textbf{0.9666} & 0.2926 & 0.4492 & \textbf{0.0125} & 0.1474 (14.74\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{images/fig_roc_l1_sensitivity.png}
+\caption{Per-Class OvR ROC Curves (a) and Level 1 Isolation Forest Sensitivity Sweep (b) — Host B}
+\label{fig:roc-l1-sweep}
+\end{figure}
+
+Table~\ref{tab:l1-sweep} and Figure~\ref{fig:roc-l1-sweep}b trace Level~1 sensitivity across cutoff $\tau_{\text{iso}} \in [0.35, 0.75]$. Pure score thresholding peaks in binary F1 at $\tau_{\text{iso}} = 0.50$ ($F_1 = 0.7597$, Backdoor catch $73.19\%$). Pairing DSP's stricter $\tau_{\text{iso}} = 0.55$ threshold (89.73\% pure precision, 8.62\% FPR) with the hybrid forest-decision union (\texttt{l1\_pred == -1 OR score >= 0.55}) restores \textbf{66.41\%} overall recall ($F_1 = 0.7597$) while limiting benign false alarms.
+
+\section{Controlled Multi-Factor Risk Escalation Analysis}
+To measure combined Equation~\eqref{eq:roverall} behavior across contrasting hardware risk priors, all five behavioral simulation profiles were passed through \texttt{DualLayerMLFunnel} paired with both a \textbf{Workstation / PC} (\texttt{Intel Corporate}, ports \texttt{139, 445, 8000}, static posture $R_{\text{static}} = 22.0$) and a vulnerable \textbf{Dahua IP Camera} (\texttt{CVE-2021-33044}, ports \texttt{80, 554, 8000}, $R_{\text{static}} = 44.5$).
+
+\begin{table}[htbp]
+\centering
+\caption{Observed Static, Behavioral ML, and Fused Risk Escalation Across Device Profiles}
+\label{tab:risk-profiles}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X c c c c c}
+\toprule
+\textbf{Category} & \textbf{Traffic Profile} & \textbf{L2 Conf.} & \textbf{Shift} & \textbf{$R_{\text{static}}$} & \textbf{$R_{\text{beh}}$} & \textbf{$R_{\text{overall}}$} \\
+\midrule
+Workstation / PC & \texttt{NORMAL} & 99.6\% & 0.38$\times$ & 22.0 & 1.6 & 9.8 (\textbf{Low}) \\
+Workstation / PC & \texttt{EXPLOIT/GENERIC} & 99.7\% & 15.95$\times$ & 22.0 & 57.7 & 43.4 (\textbf{Medium}) \\
+Workstation / PC & \texttt{DOS/FUZZ} & 100.0\% & 30.73$\times$ & 22.0 & 67.4 & 49.2 (\textbf{Medium}) \\
+Workstation / PC & \texttt{RECON} & 99.4\% & 18.38$\times$ & 22.0 & 89.3 & 62.4 (\textbf{High}) \\
+Workstation / PC & \texttt{BACKDOOR/WORM} & 100.0\% & 30.88$\times$ & 22.0 & 84.1 & 59.3 (\textbf{High}) \\
+\midrule
+Dahua IP Camera & \texttt{NORMAL} & 99.9\% & 1.50$\times$ & 44.5 & 2.9 & 19.5 (\textbf{Low}) \\
+Dahua IP Camera & \texttt{EXPLOIT/GENERIC} & 99.8\% & 72.40$\times$ & 44.5 & 57.0 & 52.0 (\textbf{Medium}) \\
+Dahua IP Camera & \texttt{DOS/FUZZ} & 100.0\% & 219.75$\times$ & 44.5 & 66.5 & 57.7 (\textbf{High}) \\
+Dahua IP Camera & \texttt{RECON} & 99.7\% & 69.50$\times$ & 44.5 & 86.8 & \textbf{69.9 (High)} \\
+Dahua IP Camera & \texttt{BACKDOOR/WORM} & 100.0\% & 142.38$\times$ & 44.5 & 83.4 & \textbf{67.8 (High)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To quantify end-to-end alert-to-containment responsiveness under controlled conditions, Table~\ref{tab:controlled-demo} records live execution timings measured through \texttt{DualLayerMLFunnel} and \texttt{QuarantineManager} (VLAN~999 Dry-Run) using DSP's built-in attack flow profiles on a test workstation record (ports \texttt{139, 445}). All three threat vectors triggered immediate classification ($99.7\%$--$100.0\%$ confidence) and atomic Dry-Run isolation in \textbf{134.91--168.64~ms}.
+
+\begin{table}[htbp]
+\centering
+\caption{Controlled End-to-End ML Detection and VLAN~999 Dry-Run Quarantine Timings}
+\label{tab:controlled-demo}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c c}
+\toprule
+\textbf{Controlled Profile} & \textbf{L2 Conf.} & \textbf{L1 Score} & \textbf{Beh. / Overall Risk} & \textbf{VLAN~999 Dry-Run} & \textbf{Detect--Contain Time} \\
+\midrule
+Reconnaissance (\texttt{RECON}) & 99.7\% & 0.527 & 88.1 / 61.7 & Triggered & 168.64~ms \\
+Flood (\texttt{DOS/FUZZ}) & 100.0\% & 0.646 & 66.8 / 48.9 & Triggered & 134.91~ms \\
+C2 Beacon (\texttt{BACKDOOR/WORM}) & 100.0\% & 0.630 & 86.2 / 60.5 & Triggered & 141.32~ms \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{images/fig_attack_risk_profiles.png}
+\caption{Static Posture vs. Behavioral ML vs. 40/60 Fused Risk Across Device Priors and Threat Scenarios}
+\label{fig:risk-profiles}
+\end{figure}
+
+Table~\ref{tab:risk-profiles} and Figure~\ref{fig:risk-profiles} highlight how identical attack behaviors escalate higher on CVE-burdened IP cameras (\texttt{69.9 High} for \texttt{RECON} vs.\ \texttt{62.4 High} on workstations), while keeping \texttt{NORMAL} baselines low (\texttt{9.8}--\texttt{19.5 Low}) without spurious alerts.
+
+\section{Live Network Discovery and Operational Latencies}
+During live verification on local host and mobile-hotspot subnets (anonymized as \texttt{Subnet-A} and \texttt{Hotspot-Net}), the discovery engine eliminated synthetic gateway entries and virtual adapter leakages, detecting genuine active endpoints (\texttt{Hotspot-GW} LAA MAC and \texttt{Host-A}, \texttt{Intel Corporate}, \texttt{Workstation / PC} at 98\% confidence). Key operational latency benchmarks appear in Table~\ref{tab:ops-bench}.
+
+\begin{table}[htbp]
+\centering
+\caption{Measured Operational Latency and WinRM Transfer Benchmarks}
+\label{tab:ops-bench}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{2.5cm} X}
+\toprule
+\textbf{Operation} & \textbf{Scope / Payload} & \textbf{Timing / Rate} & \textbf{Notes} \\
+\midrule
+Live L2 Discovery & \texttt{Hotspot-Net} (2 hosts) & \textbf{18.87~s} & Scapy ARP + \texttt{SendARP} + 16-port 0.35s audit \\
+Scapy PCAP Analysis & 65 / 1,000 packets & \textbf{69.19 / 224.40~ms} & 12D extraction + Dual-Layer inference \\
+Live WinRM Staging & \texttt{Client-A} (Lab PC) & \textbf{10.31~MB/s} & HTTP \texttt{PSSession} transfer + SHA-256 verify \\
+Automated E2E Suite & 16 integration checks & \textbf{16 / 16 PASS} & Discovery, ML, PCAP, VLAN 999, WinRM API \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Single-Site Institutional Field Validation}
+\subsection{95-Host Discovery, Concurrency Optimization, and Host Count Reconciliation}
+Field deployment on \textbf{Host~B} (anonymized MAC~\texttt{8C:32:23:xx:xx:8D}, \texttt{JWIPC Technology Co.,Ltd.}) on a single institutional campus subnet (\texttt{172.30.100.0/24}) enumerated \textbf{95 genuine live endpoints} across 16 IEEE OUI hardware vendors and 60 open service ports with zero leaked virtual bridge addresses. Scaling port probing to non-blocking \texttt{select}-batched scans across 24 worker threads reduced 95-host discovery runtime from \textbf{130.29~s} to \textbf{31.75~s} (\textbf{$4.10\times$ speedup}, $75.6\%$ latency reduction). Across the thesis, three host counts reflect distinct measurement scopes: \textbf{95 hosts} in the initial single-subnet institutional scan (Table~\ref{tab:field-hosts}), \textbf{119 hosts} in a subsequent audit adding active mobile-hotspot clients, and \textbf{121 hosts} in the live dashboard capture (Figure~\ref{fig:ui-dashboard}) when local virtual-adapter hosts were also active.
+
+\subsection{Ethics, Authorization, and Anonymization}
+All scans and captures were conducted on authorized campus/laboratory subnets with supervisor approval. External institutional endpoints were strictly observed via bounded discovery—no WinRM file distribution or quarantine enforcement was executed against general institutional machines. The live WinRM transfer benchmark was performed solely against a dedicated, pre-authorized laboratory workstation (\texttt{Client-A}). Real workstation hostnames, full endpoint MACs, and external ISP IPs are anonymized throughout this thesis.
+
+\begin{table}[htbp]
+\centering
+\caption{95-Host Institutional Field Discovery Host Breakdown (\texttt{172.30.100.0/24})}
+\label{tab:field-hosts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} r >{\raggedright\arraybackslash}X | >{\raggedright\arraybackslash}p{3.8cm} r}
+\toprule
+\textbf{Device Category} & \textbf{Count} & \textbf{Context} & \textbf{Top IEEE OUI Vendors} & \textbf{Hosts} \\
+\midrule
+Workstation / PC & 77 (81.1\%) & Client \& lab PCs & \texttt{Realtek Semiconductor} & 64 (67.4\%) \\
+Router / Gateway & 9 (9.5\%) & Routing gateways & \texttt{Cisco Systems} & 7 (7.4\%) \\
+Unidentified Host & 8 (8.4\%) & Silent / L2 APs & \texttt{Tenda Technology} & 6 (6.3\%) \\
+Network Printer & 1 (1.1\%) & Shared printer & \texttt{JWIPC} / \texttt{ASUSTek} / \texttt{Dell} & 8 (8.4\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{95-Host Field Discovery Optimization and Verification Timings}
+\label{tab:field-timings}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.5cm} X}
+\toprule
+\textbf{Field Operation} & \textbf{Measured Result} & \textbf{Notes} \\
+\midrule
+Sequential Scan (Baseline) & 130.29~s & Blocking per-port connect timeouts \\
+Concurrent Select Scan (DSP v1.0) & \textbf{31.75~s ($4.10\times$ faster)} & 24 workers, $0.35\text{ s}$ socket timeout \\
+Live 10~s Scapy Sniff & 10.32~s (8 pkts) & Real wire packet ingestion \\
+Virtual Bridge Leaks & \textbf{0 leaked} & Strict primary-interface routing lock \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{images/fig_field_study_npa.png}
+\caption{95-Host Institutional LAN Validation (\texttt{172.30.100.0/24}): Vendor Distribution (a) and 4.10$\times$ Discovery Optimization (b)}
+\label{fig:field-study-npa}
+\end{figure}
+
+\subsection{Identification Accuracy and Unidentified Host Audit}
+Across the 119-host live audit, a 20-host sample achieved \textbf{20/20 (100\%)} IEEE OUI vendor resolution, \textbf{19/20 (95\%)} device-type classification, and \textbf{11/20 (55\%)} hostname resolution via NetBIOS/mDNS/PTR. Inspecting all \textbf{7} endpoints tagged \texttt{Unidentified Host} across that scan showed 6 silent \texttt{Tenda Technology} Layer-2 access points with zero open diagnostic ports and no reverse DNS records, plus 1 silent \texttt{Quanta Computer Inc.} host with zero open ports.
+
+% ============================================================
+\chapter[Limitations and Future Scope]{Objectives Status, Limitations, and Future Scope}
+% ============================================================
+
+\section{Research Objectives Status}
+Table~\ref{tab:objectives-status} maps each of the five core objectives to its verified deliverables and remaining future extensions.
+
+\begin{table}[htbp]
+\centering
+\caption{Research Objectives Completion Matrix: Verified Deliverables vs. Pending Extensions}
+\label{tab:objectives-status}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} c X X}
+\toprule
+\textbf{Objective} & \textbf{Status} & \textbf{Completed Technical Evidence} & \textbf{Pending / Future Extension} \\
+\midrule
+Obj.~1: Discovery \& Fingerprinting & \textbf{Core Done} & Scapy + \texttt{SendARP}, OUI/LAA, $4.10\times$ speedup on 95 hosts ($31.75\text{ s}$), Banner/TLS, 4 L3 trace hops & Read-only SNMPv3 bridge table \& LLDP switch port mapping \\
+Obj.~2: Dual-Layer ML Funnel & \textbf{Core Done} & $177{,}591 / 83{,}082$ train/test, 7-model ablation ($0.9642$ AUC), Live Watch + PCAP download & Native raw IoT-23 PCAP retraining, SMOTE tuning, eBPF/XDP line-rate offload \\
+Obj.~3: EMA Baseline, Risk \& SQLite & \textbf{Completed} & Verified $\alpha=0.25$ poison-guarded EMA, 40/60 XAI (cloud-optional Gemini off in eval), SQLite \texttt{HistoryDB} & Long-horizon multi-week campus baseline drift logging \\
+Obj.~4: Containment \& WinRM Response & \textbf{Core Done} & VLAN~999 + auto-policy + \texttt{netsh} + WoL; PowerShell WinRM (\texttt{5985}) \texttt{10.31~MB/s} on \texttt{Client-A}, silent SW/OVA & Multi-PC ($N \ge 10$) simultaneous 8.8~GB \texttt{.ova} stress runs \& HTTPS WinRM (5986) cert PKI \\
+Obj.~5: Real-Time SOC UI \& Validation & \textbf{Completed} & SOC dashboard, Live Watch SVG timeline, CSV/PDF exports, \textbf{16/16 PASS} E2E suite & Automated browser UI regression harness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Current System Limitations}
+\begin{enumerate}
+\item \textbf{UNSW-Derived Labels, Per-Flow vs.\ Per-Window Mismatch, and \texttt{DOS/FUZZ} Precision:} Training uses UNSW-NB15 per-flow records (with synthetic IoT-profile augmentation) mapped to five operational classes, whereas live sniffing computes per-window ($W \ge 1\text{ s}$) aggregates. Additionally, \texttt{DOS/FUZZ} exhibits low precision ($0.3446$) due to UNSW normal-to-fuzzer overlap, and \texttt{BACKDOOR/WORM} has limited test support ($1{,}160$ flows).
+\item \textbf{Category-Prior Baselines and Single-Site Validation:} Newly seen endpoints initialize from five static category priors before EMA adaptation ($\alpha = 0.25$) converges over clean windows, and live field validation was conducted on a single institutional site (\texttt{172.30.100.0/24}).
+\item \textbf{Serialized Model Footprint and Packet Driver Dependency:} The persisted \texttt{RandomForest} + \texttt{HistGBM} + \texttt{IsolationForest} bundle occupies a substantial disk footprint ($\approx 295\text{ MB}$), and passive live sniffing requires Npcap on Windows hosts.
+\item \textbf{Host-Only L2 Topology Blindness and WinRM Transport Scope:} A host PC without switch SNMP/LLDP cannot map physical switch ports, and the lab WinRM Port~5985 \texttt{Basic} fallback relies on subnet isolation until HTTPS Port~5986 PKI is provisioned; multi-PC concurrent \texttt{.ova} stress runs remain scheduled for maintenance windows.
+\end{enumerate}
+
+\section{Future Research Scope}
+\begin{enumerate}
+\item \textbf{Synthetic Minority Oversampling and Native IoT-23 Raw PCAP Expansion:} Extending training beyond UNSW-NB15 mapping using SMOTE/ADASYN synthesis and high-volume native IoT-23 PCAP traces to improve \texttt{BACKDOOR/WORM} precision alongside recall without sacrificing global precision.
+\item \textbf{Read-Only SNMPv3 / LLDP Switch Bridge:} Extending \texttt{discovery.py} with authenticated SNMPv3 bridge-table queries and LLDP neighbor parsing to transform the logical L2 star into verified physical switch-port-to-host maps.
+\item \textbf{eBPF / XDP High-Speed Kernel Telemetry:} Offloading flow aggregation from user-space Scapy \texttt{sniff()} to eBPF/XDP ring buffers or NetFlow/IPFIX collectors to sustain zero-drop line-rate inspection at 1--10~Gbps.
+\item \textbf{WinRM-HTTPS (Port 5986) PKI Provisioning and Multi-Node \texttt{.ova} Switch Stress Benchmarks:} Extending \texttt{WinRM-Worker.ps1} with automated internal PKI/TLS certificate enrollment for encrypted WinRM over Port~5986 alongside parallel $N \ge 10$ workstation \texttt{.ova} provisioning and hardware SDN switch validation.
+\end{enumerate}
+
+% ============================================================
+\chapter{Conclusion}
+% ============================================================
+This thesis presented the design, implementation, and evaluation of the \textbf{Device Surveillance Platform (DSP v1.0)}, a cloud-optional, host-only architecture unifying LAN visibility, behavioral malware detection, explainable risk triage, and coordinated response. The work makes four primary contributions:
+\begin{enumerate}
+\item \textbf{Non-Disruptive Real-Only Visibility:} Demonstrated OS-bound discovery combining Scapy ARP, native Windows \texttt{SendARP}, 16-port probing, SSH/HTTP/RTSP/TLS banner inspection, and LAA stealth profiling without virtual-adapter leakage.
+\item \textbf{Dual-Layer ML Funnel with Poison-Guarded Baselines:} Integrated an unsupervised Level~1 Isolation Forest gate with a Level~2 RF + HistGBM ensemble and per-device EMA baselines fused with static posture (40/60) and offline XAI reporting.
+\item \textbf{Unified Containment and Agentless WinRM Remediation:} Combined standards-compliant SDN VLAN~999 isolation (with Dry-Run, auto-policy, optional \texttt{netsh} firewall rules, and Wake-on-LAN) with host-only PowerShell WinRM remediation.
+\item \textbf{Persistent Operations and End-to-End Verification:} Delivered SQLite history persistence, live capture/watch timelines, CSV/PDF exports, and empirical verification across holdout benchmarks, single-site institutional discovery, and automated E2E tests.
+\end{enumerate}
+
+\section*{Acknowledgement}
+\addcontentsline{toc}{section}{Acknowledgement}
+I express my sincere gratitude to my research supervisor, \textbf{Dr.~T~K~Gundoor}, Assistant Professor, School of Cyber Security and Digital Forensics, National Forensic Sciences University (Goa Campus), for his invaluable guidance, critical technical insights, and constant encouragement throughout the conceptualization and engineering of this thesis.
+
+I also extend my appreciation to the faculty and staff of the School of Cyber Security and Digital Forensics, National Forensic Sciences University, Goa Campus, for providing an inspiring academic and laboratory research environment, and to the open-source cybersecurity and machine learning research communities behind UNSW-NB15, IoT-23, scikit-learn, Scapy, and FastAPI whose foundational datasets and software enabled reproducible experimentation. Finally, I am deeply grateful to my family and peers for their steadfast support during the completion of this work.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendix}
+\chapter*{Appendix A: Implementation Artifacts and API Reference}
+Table~\ref{tab:appendix-artifacts} catalogs the concrete source files, persistence stores, and REST/WebSocket endpoints referenced in the system design.
+
+\begin{table}[htbp]
+\centering
+\caption{DSP~v1.0 Software Modules, Persistence Files, and API Endpoints}
+\label{tab:appendix-artifacts}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.8cm} X}
+\toprule
+\textbf{Subsystem} & \textbf{Module / Persistence Path} & \textbf{Primary Endpoints} \\
+\midrule
+Discovery \& Topology & \texttt{backend/core/discovery.py} & \texttt{GET /api/dashboard}, \texttt{POST /api/scan}, \texttt{POST /api/topology/trace} \\
+ML Funnel \& Lab & \texttt{backend/ml/train\_and\_evaluate.py}, \texttt{dual\_layer\_funnel.py}, \texttt{pcap\_analyzer.py} & \texttt{GET /api/ml/metrics}, \texttt{POST /api/ml/live-capture}, \texttt{/api/ml/watcher/*}, \texttt{/api/ml/analyze-pcap} \\
+Risk, Quarantine \& History & \texttt{risk\_engine.py}, \texttt{quarantine.py}, \texttt{history\_db.py}, \texttt{data/dsp\_history.db}, \texttt{quarantine\_state.json} & \texttt{GET /api/devices/\{ip\}/report}, \texttt{POST /api/quarantine}, \texttt{/api/restore}, \texttt{/api/quarantine/policy}, \texttt{/api/devices/wol}, \texttt{/api/export/*} \\
+WinRM Remediation & \texttt{backend/core/lan\_deploy.py}, \texttt{backend/scripts/deploy/*} & \texttt{POST /api/lan/scan}, \texttt{/api/lan/register}, \texttt{/api/lan/hub/pipeline}, \texttt{/api/lan/deploy} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{bibliography/nitk}
+\bibliography{references}
+
+\clearpage
+\addcontentsline{toc}{chapter}{Bio-data}
+{\Large{\centering\textbf{Bio-data}}}
+
+\vspace{2em}
+\thispagestyle{plain}
+\begin{table}[!h]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{p{4.2cm} X}
+\textbf{Name:} & Prerak Patel \\
+\textbf{Enrollment No.:} & 250447007014 \\
+\textbf{Program:} & M.Tech. in Artificial Intelligence and Data Science (Specialization in Cyber Security) \\
+\textbf{Institution:} & School of Cyber Security and Digital Forensics, National Forensic Sciences University, Goa Campus \\
+\textbf{Email:} & patelprerak435@gmail.com \\
+\textbf{Research Areas:} & Device Discovery, Behavioral Anomaly Detection, Machine Learning Intrusion Systems, SDN Containment, Agentless LAN Remediation \\
+\end{tabularx}
+\end{table}
+
+\end{document}

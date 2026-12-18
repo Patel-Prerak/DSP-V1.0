@@ -1,0 +1,334 @@
+{
+  "model_comparison": [
+    {
+      "model": "Logistic Regression (Linear)",
+      "accuracy": 0.5941,
+      "precision_weighted": 0.6206,
+      "recall_weighted": 0.5941,
+      "f1_weighted": 0.5916,
+      "f1_macro": 0.4336,
+      "roc_auc_ovr": 0.856,
+      "mirai_recall": 0.1302,
+      "mirai_f1": 0.23,
+      "train_time_sec": 6.11,
+      "inference_ms_per_flow": 0.0003
+    },
+    {
+      "model": "Decision Tree (depth=24)",
+      "accuracy": 0.7565,
+      "precision_weighted": 0.7921,
+      "recall_weighted": 0.7565,
+      "f1_weighted": 0.7695,
+      "f1_macro": 0.5992,
+      "roc_auc_ovr": 0.8913,
+      "mirai_recall": 0.369,
+      "mirai_f1": 0.3134,
+      "train_time_sec": 1.33,
+      "inference_ms_per_flow": 0.0004
+    },
+    {
+      "model": "MLP Neural Network (64-32)",
+      "accuracy": 0.7446,
+      "precision_weighted": 0.77,
+      "recall_weighted": 0.7446,
+      "f1_weighted": 0.7466,
+      "f1_macro": 0.5831,
+      "roc_auc_ovr": 0.9492,
+      "mirai_recall": 0.2043,
+      "mirai_f1": 0.3133,
+      "train_time_sec": 42.6,
+      "inference_ms_per_flow": 0.0016
+    },
+    {
+      "model": "Random Forest (200 trees)",
+      "accuracy": 0.7717,
+      "precision_weighted": 0.8143,
+      "recall_weighted": 0.7717,
+      "f1_weighted": 0.7861,
+      "f1_macro": 0.6116,
+      "roc_auc_ovr": 0.9606,
+      "mirai_recall": 0.3974,
+      "mirai_f1": 0.2709,
+      "train_time_sec": 4.81,
+      "inference_ms_per_flow": 0.009
+    },
+    {
+      "model": "HistGradientBoosting (300 iter)",
+      "accuracy": 0.7733,
+      "precision_weighted": 0.8152,
+      "recall_weighted": 0.7733,
+      "f1_weighted": 0.7873,
+      "f1_macro": 0.62,
+      "roc_auc_ovr": 0.9639,
+      "mirai_recall": 0.3897,
+      "mirai_f1": 0.2617,
+      "train_time_sec": 11.68,
+      "inference_ms_per_flow": 0.0506
+    },
+    {
+      "model": "DSP Voting Ensemble (RF+HistGBM)",
+      "accuracy": 0.774,
+      "precision_weighted": 0.8106,
+      "recall_weighted": 0.774,
+      "f1_weighted": 0.7854,
+      "f1_macro": 0.6172,
+      "roc_auc_ovr": 0.9642,
+      "mirai_recall": 0.3681,
+      "mirai_f1": 0.2698,
+      "train_time_sec": 21.93,
+      "inference_ms_per_flow": 0.0536
+    },
+    {
+      "model": "Class-Balanced Ensemble Ablation",
+      "accuracy": 0.7253,
+      "precision_weighted": 0.8497,
+      "recall_weighted": 0.7253,
+      "f1_weighted": 0.7684,
+      "f1_macro": 0.5914,
+      "roc_auc_ovr": 0.9602,
+      "mirai_recall": 0.8,
+      "mirai_f1": 0.2006,
+      "train_time_sec": 23.15,
+      "inference_ms_per_flow": 0.0533
+    }
+  ],
+  "l1_threshold_sweep": [
+    {
+      "tau": 0.35,
+      "accuracy": 0.7402,
+      "precision": 0.7987,
+      "recall": 0.7086,
+      "f1": 0.751,
+      "fpr": 0.2208,
+      "mirai_catch_rate": 0.7586,
+      "hybrid_or_recall": 0.7086
+    },
+    {
+      "tau": 0.45,
+      "accuracy": 0.759,
+      "precision": 0.8552,
+      "recall": 0.6791,
+      "f1": 0.7571,
+      "fpr": 0.1421,
+      "mirai_catch_rate": 0.7534,
+      "hybrid_or_recall": 0.6791
+    },
+    {
+      "tau": 0.5,
+      "accuracy": 0.7678,
+      "precision": 0.8875,
+      "recall": 0.6641,
+      "f1": 0.7597,
+      "fpr": 0.1041,
+      "mirai_catch_rate": 0.7319,
+      "hybrid_or_recall": 0.6641
+    },
+    {
+      "tau": 0.55,
+      "accuracy": 0.7455,
+      "precision": 0.8973,
+      "recall": 0.6095,
+      "f1": 0.7259,
+      "fpr": 0.0862,
+      "mirai_catch_rate": 0.6836,
+      "hybrid_or_recall": 0.6641
+    },
+    {
+      "tau": 0.65,
+      "accuracy": 0.653,
+      "precision": 0.9344,
+      "recall": 0.4005,
+      "f1": 0.5606,
+      "fpr": 0.0348,
+      "mirai_catch_rate": 0.2595,
+      "hybrid_or_recall": 0.6641
+    },
+    {
+      "tau": 0.75,
+      "accuracy": 0.6033,
+      "precision": 0.9666,
+      "recall": 0.2926,
+      "f1": 0.4492,
+      "fpr": 0.0125,
+      "mirai_catch_rate": 0.1474,
+      "hybrid_or_recall": 0.6641
+    }
+  ],
+  "risk_profile_study": [
+    {
+      "device_type": "Dahua IP Camera",
+      "profile": "NORMAL",
+      "l1_anomaly": false,
+      "l1_score": 0.016,
+      "l2_pred": "NORMAL",
+      "l2_conf_pct": 99.9,
+      "max_shift_ratio": 1.5,
+      "static_risk": 44.5,
+      "behavioral_risk": 2.9,
+      "overall_risk": 19.5,
+      "risk_level": "Low"
+    },
+    {
+      "device_type": "Dahua IP Camera",
+      "profile": "NETWORK_SCANNING",
+      "l1_anomaly": true,
+      "l1_score": 0.525,
+      "l2_pred": "NETWORK_SCANNING",
+      "l2_conf_pct": 99.7,
+      "max_shift_ratio": 69.5,
+      "static_risk": 44.5,
+      "behavioral_risk": 86.8,
+      "overall_risk": 69.9,
+      "risk_level": "High"
+    },
+    {
+      "device_type": "Dahua IP Camera",
+      "profile": "BRUTE_FORCE",
+      "l1_anomaly": false,
+      "l1_score": 0.26,
+      "l2_pred": "BRUTE_FORCE",
+      "l2_conf_pct": 99.8,
+      "max_shift_ratio": 72.4,
+      "static_risk": 44.5,
+      "behavioral_risk": 57.0,
+      "overall_risk": 52.0,
+      "risk_level": "Medium"
+    },
+    {
+      "device_type": "Dahua IP Camera",
+      "profile": "DOS_DDOS",
+      "l1_anomaly": true,
+      "l1_score": 0.635,
+      "l2_pred": "DOS_DDOS",
+      "l2_conf_pct": 100.0,
+      "max_shift_ratio": 219.75,
+      "static_risk": 44.5,
+      "behavioral_risk": 66.5,
+      "overall_risk": 57.7,
+      "risk_level": "High"
+    },
+    {
+      "device_type": "Dahua IP Camera",
+      "profile": "BOTNET_C2_MIRAI",
+      "l1_anomaly": true,
+      "l1_score": 0.631,
+      "l2_pred": "BOTNET_C2_MIRAI",
+      "l2_conf_pct": 100.0,
+      "max_shift_ratio": 142.38,
+      "static_risk": 44.5,
+      "behavioral_risk": 83.4,
+      "overall_risk": 67.8,
+      "risk_level": "High"
+    },
+    {
+      "device_type": "Workstation / PC",
+      "profile": "NORMAL",
+      "l1_anomaly": false,
+      "l1_score": 0.015,
+      "l2_pred": "NORMAL",
+      "l2_conf_pct": 99.6,
+      "max_shift_ratio": 0.38,
+      "static_risk": 22.0,
+      "behavioral_risk": 1.6,
+      "overall_risk": 9.8,
+      "risk_level": "Low"
+    },
+    {
+      "device_type": "Workstation / PC",
+      "profile": "NETWORK_SCANNING",
+      "l1_anomaly": true,
+      "l1_score": 0.578,
+      "l2_pred": "NETWORK_SCANNING",
+      "l2_conf_pct": 99.4,
+      "max_shift_ratio": 18.38,
+      "static_risk": 22.0,
+      "behavioral_risk": 89.3,
+      "overall_risk": 62.4,
+      "risk_level": "High"
+    },
+    {
+      "device_type": "Workstation / PC",
+      "profile": "BRUTE_FORCE",
+      "l1_anomaly": false,
+      "l1_score": 0.268,
+      "l2_pred": "BRUTE_FORCE",
+      "l2_conf_pct": 99.7,
+      "max_shift_ratio": 15.95,
+      "static_risk": 22.0,
+      "behavioral_risk": 57.7,
+      "overall_risk": 43.4,
+      "risk_level": "Medium"
+    },
+    {
+      "device_type": "Workstation / PC",
+      "profile": "DOS_DDOS",
+      "l1_anomaly": true,
+      "l1_score": 0.642,
+      "l2_pred": "DOS_DDOS",
+      "l2_conf_pct": 100.0,
+      "max_shift_ratio": 30.73,
+      "static_risk": 22.0,
+      "behavioral_risk": 67.4,
+      "overall_risk": 49.2,
+      "risk_level": "Medium"
+    },
+    {
+      "device_type": "Workstation / PC",
+      "profile": "BOTNET_C2_MIRAI",
+      "l1_anomaly": true,
+      "l1_score": 0.629,
+      "l2_pred": "BOTNET_C2_MIRAI",
+      "l2_conf_pct": 100.0,
+      "max_shift_ratio": 30.88,
+      "static_risk": 22.0,
+      "behavioral_risk": 84.1,
+      "overall_risk": 59.3,
+      "risk_level": "High"
+    }
+  ],
+  "operational_microbenchmarks": {
+    "live_discovery": {
+      "subnet": "172.30.100.0/24",
+      "gateway": "172.30.100.1",
+      "local_ip": "172.30.100.27",
+      "devices_found": 99,
+      "duration_sec": 23.7
+    },
+    "l3_traceroute": {
+      "hops_measured": 4,
+      "duration_sec": 4.12
+    },
+    "pcap_ingestion": [
+      {
+        "packets": 65,
+        "elapsed_ms": 125.31,
+        "hosts": 1
+      },
+      {
+        "packets": 1000,
+        "elapsed_ms": 380.19,
+        "hosts": 1
+      }
+    ],
+    "local_staging_sha256": [
+      {
+        "size_mb": 1,
+        "sha256_throughput_mbps": 322.5,
+        "atomic_copy_verify_mbps": 124.0,
+        "elapsed_ms": 8.1
+      },
+      {
+        "size_mb": 10,
+        "sha256_throughput_mbps": 617.4,
+        "atomic_copy_verify_mbps": 349.2,
+        "elapsed_ms": 28.6
+      },
+      {
+        "size_mb": 25,
+        "sha256_throughput_mbps": 687.8,
+        "atomic_copy_verify_mbps": 471.9,
+        "elapsed_ms": 53.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,386 @@
+\documentclass[12pt,a4paper,twoside]{report}
+\setcounter{secnumdepth}{5}
+
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algpseudocode}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage[normalem]{ulem}
+\usepackage{soul}
+\sethlcolor{yellow}
+\usepackage{adjustbox}
+\usepackage{natbib}
+\usepackage[a4paper,left=1.0in,right=0.7in,top=1.5in,bottom=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage[printonlyused]{acronym}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=black]{hyperref}
+\usepackage{background}
+\usepackage{pdfpages}
+
+\backgroundsetup{
+    scale=1,
+    opacity=0.07,
+    angle=0,
+    contents={\includegraphics[width=0.6\paperwidth]{images/nfsu_watermark.png}}
+}
+
+\setcitestyle{aysep={}}
+\setlength\bibhang{0pt}
+
+\definecolor{myblue}{HTML}{000072}
+\definecolor{darkred}{HTML}{d80000}
+\definecolor{darkblue}{HTML}{00003f}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[LE,RO]{5pt}
+\fancyheadoffset[RE,LO]{5pt}
+\fancyhead[LE,RO]{\leftmark}
+\fancyhead[RE,LO]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+\newcommand*\emptypage{\newpage\null\thispagestyle{empty}\newpage}
+
+\begin{document}
+
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+
+% -------------------- TITLE PAGE --------------------
+\begin{titlepage}
+\begin{center}
+\includegraphics[width=4.5in,height=1.5in]{images/nfsu_logo.png}
+\vspace{0.4cm}\\
+\Large{\textbf{\MakeUppercase{Insert Thesis Title Here}}}
+
+\vspace{0.6cm}
+Submitted to \\
+\textbf{\textcolor{myblue}{\Large{School of Cyber Security and Digital Forensics}}} \\
+\vspace{0.5cm}
+\Large{For Partial Fulfillment for the Award of the Degree} \\
+\vspace{0.5cm}
+\Large{\textcolor{darkred}{\textbf{MASTER OF TECHNOLOGY}}}\\
+\textbf{\textcolor{myblue}{\Large{Artificial Intelligence and Data Science\\ (Specialization in Cyber Security)}}}\\
+\vspace{0.5cm}
+\large{by} \\
+\vspace{0.5cm}
+\textcolor{darkblue}{\Large{\textbf{Student Name}}\\Enrollment No: \textit{XXXXXX}} 
+
+\vspace{0.9cm}
+\textbf{Under the Supervision of } \\
+\Large{\textcolor{darkblue}{\textbf{ Guide Name}}}\\
+Designation, School Name, NFSU, Goa campus
+
+\vspace{1.2cm}
+\textbf{\Large{\textcolor{darkred}{National Forensic Sciences University\\Goa Campus, India.}}}\\
+\vspace{0.6cm}
+\textbf{\Large{Month, Year}}
+\end{center}
+\end{titlepage}
+
+\emptypage
+\newgeometry{a4paper,inner=1.5in,outer=1.0in,top=1.5in,bottom=1in}
+\pagenumbering{gobble}
+
+% -------------------- DECLARATION --------------------
+\clearpage
+\begin{center}
+\vspace*{2cm}
+{\LARGE{\textbf{Declaration of Authorship}}}
+\end{center}
+
+\vspace{1cm}
+\openup 1em
+\begin{doublespace}
+I, \textbf{\textcolor{myblue}{Student Name}} declare that this thesis, titled "\textbf{Insert Thesis Title Here}" and the work presented herein are my own. I confirm that:
+\begin{itemize}
+\item This work was conducted wholly or mainly during my candidature for a research degree at this university.
+\item Any part of this thesis previously submitted for a degree or qualification at this university or another institution has been clearly stated.
+\item All consulted published works have been clearly attributed.
+\item Sources are provided for all quotations, and with the exception of these quotations, this thesis is entirely my own work.
+\item I have acknowledged all primary sources of help.
+\item For collaborative work, I have specified the contributions of others and my own contributions.
+\end{itemize}
+
+\noindent
+\vspace{1.5cm}
+\\
+\textbf{Student Signature:}\rule{8cm}{0.4pt}\\
+\textbf{Date:} \rule{4cm}{0.4pt}
+\end{doublespace}
+
+\emptypage
+
+% -------------------- CERTIFICATES --------------------
+\clearpage
+\begin{center}
+{\LARGE{\textbf{CERTIFICATE}}}
+\vspace*{1cm}
+\end{center}
+
+\begin{doublespace}
+This is to certify that the thesis entitled, \textbf{"Insert Thesis Title Here"} submitted by \textbf{\textcolor{myblue}{Student Name}}, Registration No. \textcolor{myblue}{XXXXXX}, in partial fulfillment of the requirements for the award of Master of Technology in \textbf{Department Name}, embodies the original work done by him under my supervision.
+
+\noindent
+\rule{8cm}{0.4pt}\\
+\textbf{\textcolor{myblue}{ Guide Name}} \\
+Designation \\
+National Forensic Sciences University, Goa Campus \\
+\textbf{Date:} \underline{\hspace{4cm}}
+\end{doublespace}
+
+\clearpage
+\emptypage
+\begin{center}
+\LARGE{\textbf{CERTIFICATE}}
+\end{center}
+(The following certificate format is applicable for those candidates who are admitted as per UGC Regulations 2016)\\
+
+This is to certify that the thesis entitled, \textbf{"Insert Thesis Title Here"} submitted by \textbf{\textcolor{myblue}{Student Name}}, Registration No. \textcolor{myblue}{XXXXXX}, is an original piece of work and has been completed under my guidance. The candidate has fulfilled the following requirements as per the PhD regulations of the University:\\
+1. Completed course work (12 credits) as per UGC regulations.\\
+2. Regularly submitted six-monthly progress reports, evaluated by the Research Progress Committee.\\
+3. Presented his work in the departmental seminar.\\
+4. Presented at two pre-synopsis seminars and has published or had accepted a minimum of two research papers in referred research journals.\\
+I recommend the submission of the Thesis.
+
+\noindent
+\vspace{1.5cm}
+\\
+\rule{8cm}{0.4pt}\\
+\textbf{\textcolor{myblue}{ Guide Name}} \\
+Designation \\
+National Forensic Sciences University, Goa Campus \\
+\textbf{Date:} \underline{\hspace{4cm}}
+
+\clearpage
+\emptypage
+\begin{center}
+\LARGE{\textbf{Certificate of Original Work (Supervisor)}}
+\end{center}
+
+I, \textcolor{myblue}{\textbf{Prof. (Dr.) Guide Name}}, Professor \& Dean, School Name, National Forensic Sciences University, Gandhinagar, Gujarat, India, certify that my doctoral scholar, \textcolor{myblue}{\textbf{Student Name (Registration No. XXXXXX)}}, has prepared his thesis entitled, "Insert Thesis Title Here", for the award of the Ph.D. degree at National Forensic Sciences University, Gandhinagar, Gujarat under my guidance.
+
+The thesis submitted by him is a record of original research work, plagiarism-free, and represents his independent work. The work has not previously formed the basis for the award of any degree or diploma at National Forensic Sciences University or any other university/institution.
+
+The thesis has been checked through plagiarism detection software, and the contents are plagiarism-free, complying with copyright norms. The duly self-attested plagiarism report is attached. He has carried out this research work in the School Name, National Forensic Sciences University, Gandhinagar, Gujarat.
+
+\noindent
+\rule{8cm}{0.4pt}\\
+\textbf{\textcolor{myblue}{ Guide Name}} \\
+Designation \\
+National Forensic Sciences University, Goa Campus \\
+\textbf{Date:} \underline{\hspace{4cm}}
+
+
+
+
+\clearpage
+
+% -------------------- FRONT MATTER --------------------
+\pagenumbering{roman}
+\onehalfspacing
+\pagestyle{plain}
+\setcounter{page}{1}
+
+\chapter*{\centering Abstract}
+Write the abstract in 300 to 500 words. Keep it concise and include problem context, objectives, methodology, key findings, and contribution.
+
+Sample citation usage: evidence-driven writing should cite sources such as \citep{ahmad2020blockchain,buterin2014ethereum}.
+
+\textbf{KEYWORDS:} keyword1, keyword2, keyword3, keyword4, keyword5
+
+\clearpage
+\tableofcontents
+\addcontentsline{toc}{chapter}{\listfigurename}\listoffigures
+\addcontentsline{toc}{chapter}{\listtablename}\listoftables
+\clearpage
+
+\addcontentsline{toc}{chapter}{Abbreviations}
+\chapter*{Abbreviations}
+\begin{table}[hbp]
+\centering
+\begin{tabular}{p{4cm} p{10cm}}
+AI & Artificial Intelligence \\
+ML & Machine Learning \\
+NFSU & National Forensic Sciences University \\
+IoT & Internet of Things \\
+API & Application Programming Interface \\
+\end{tabular}
+\end{table}
+
+\addcontentsline{toc}{chapter}{Notations}
+\chapter*{Notations}
+\begin{singlespace}
+\begin{tabbing}
+xxxxxxxxxxxxxxxxxx \= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \kill
+$N$ \> Total number of samples \\
+$x_i$ \> Input feature vector of sample $i$ \\
+$y_i$ \> Target output of sample $i$ \\
+$\hat{y}_i$ \> Predicted output of sample $i$ \\
+$\alpha$ \> Learning rate \\
+$\epsilon$ \> Error term \\
+\end{tabbing}
+\end{singlespace}
+
+\clearpage
+
+% -------------------- MAIN MATTER --------------------
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[LE,RO]{5pt}
+\fancyheadoffset[RE,LO]{5pt}
+\fancyhead[LE,RO]{\leftmark}
+\fancyhead[RE,LO]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+\chapter{Introduction}
+This chapter should introduce the problem area, motivation, objectives, and scope of the study.
+
+\section{Background and Definitions}
+Define core terms and context with supporting references \citep{nakamoto2008bitcoin}.
+
+\section{Problem Statement}
+State the research problem clearly in 1 to 2 paragraphs.
+
+\section{Research Objectives}
+\begin{enumerate}
+\item Objective 1
+\item Objective 2
+\item Objective 3
+\end{enumerate}
+
+\chapter{Literature Survey}
+Organize prior work by themes and identify the research gap.
+
+\section{Thematic Review}
+Summarize key studies with critical comparison and synthesis \citep{ahmad2020blockchain,buterin2014ethereum}.
+
+\section{Research Gap}
+State what is missing in existing literature and how your thesis addresses it.
+
+\chapter{Research Methodology}
+Explain design, sampling, instruments, procedure, analysis methods, and ethics.
+
+\section{Formatting Guide: Tables, Figures, Algorithms, and Equations}
+\subsection{Tables}
+\begin{itemize}
+\item Every table must have a caption and a label.
+\item Mention each table in text before it appears.
+\item Keep units and headings explicit.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Sample Table for Template}
+\begin{tabular}{|c|c|}
+\hline
+Parameter & Value \\
+\hline
+A & 10 \\
+\hline
+B & 20 \\
+\hline
+\end{tabular}
+\label{tab:sample-template}
+\end{table}
+
+\subsection{Figures/Images}
+\begin{itemize}
+\item Keep all images under the images folder.
+\item Use clear captions and labels.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/nfsu_logo.png}
+\caption{Sample Figure Placement from Images Folder}
+\label{fig:sample-logo}
+\end{figure}
+
+\subsection{Algorithms}
+\begin{algorithmic}[1]
+\State Initialize model parameters
+\For{each epoch}
+\State Update parameters from batch data
+\EndFor
+\end{algorithmic}
+
+\subsection{Equations}
+\begin{equation}
+E = mc^2
+\label{eq:sample}
+\end{equation}
+
+\chapter{Results and Discussion}
+Present findings according to research objectives and discuss them against literature.
+
+\chapter{Implementation, Prototype, or Case Study}
+Document architecture, design choices, implementation details, and evaluation.
+
+\chapter{Limitations and Future Scope}
+\section{Limitations}
+\begin{itemize}
+\item Data constraints
+\item Method constraints
+\item Generalization constraints
+\end{itemize}
+
+\section{Future Scope}
+\begin{itemize}
+\item Improvement 1
+\item Improvement 2
+\item Scaled deployment
+\end{itemize}
+
+\chapter{Conclusions and Future Work}
+Summarize contribution, findings, and practical impact.
+
+\section*{Acknowledgement}
+Write acknowledgements in 150 to 300 words.
+
+\clearpage
+\addcontentsline{toc}{chapter}{Appendix}
+\chapter*{Appendix A: Supporting Material}
+Include questionnaire, extended tables/figures, and supplementary details here.
+
+\clearpage
+\addcontentsline{toc}{chapter}{Bio-data}
+{\Large{\centering\textbf{Bio-data}}}
+
+\vspace{2em}
+\thispagestyle{plain}
+\begin{table}[!h]
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{p{5cm} p{9cm}}
+\textbf{Name:} & Student Name \\
+\textbf{Address:} & City, State, Country \\
+\textbf{Email:} & john.doe@example.com \\
+\textbf{Mobile No:} & +91-XXXXXXXXXX \\
+\textbf{Qualification:} & Add qualifications in chronological order. \\
+\textbf{Experience:} & Add relevant academic/professional experience. \\
+\textbf{Research Areas:} & Add 3 to 6 focused research areas. \\
+\end{tabular}
+\end{table}
+
+\clearpage
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

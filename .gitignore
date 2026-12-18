@@ -1,0 +1,47 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Large pre-trained model bundles (>100 MB GitHub limit; rebuilt by setup.bat)
+models/*.joblib
+models/*.pkl
+
+# Local runtime state, logs, captures & staging
+logs/
+*.log
+data/dsp_history.db
+data/captures/*.pcap
+data/captures/*.pcapng
+data/deploy_staging/*
+data/lan_known_hosts.json
+data/lan_deploy_history.json
+data/lan_deploy_settings.json
+data/quarantine_state.json
+data/quarantine_policy.json
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

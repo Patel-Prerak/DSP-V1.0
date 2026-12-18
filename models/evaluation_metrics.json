@@ -1,0 +1,117 @@
+{
+  "dataset_source": "UNSW-NB15 (175,341 train + 82,332 test) + IoT-23 Calibration",
+  "training_samples": 177591,
+  "test_samples": 83082,
+  "training_time_sec": 21.93,
+  "inference_ms_per_sample": 0.0559,
+  "level1_isolation_forest": {
+    "binary_accuracy": 0.7678,
+    "binary_precision": 0.8875,
+    "binary_recall": 0.6641,
+    "binary_f1": 0.7597,
+    "roc_auc": 0.7638
+  },
+  "level2_ensemble": {
+    "accuracy": 0.774,
+    "precision_weighted": 0.8106,
+    "recall_weighted": 0.774,
+    "f1_weighted": 0.7854,
+    "f1_macro": 0.6172,
+    "roc_auc_ovr": 0.9642,
+    "cv_5fold_f1_mean": 0.7891,
+    "cv_5fold_f1_std": 0.0033,
+    "flow_window_5fold_cv_f1": 0.9997,
+    "flow_window_5fold_cv_std": 0.0004,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.9462,
+        "recall": 0.7548,
+        "f1_score": 0.8397,
+        "support": 37151
+      },
+      "NETWORK_SCANNING": {
+        "precision": 0.6852,
+        "recall": 0.7128,
+        "f1_score": 0.6988,
+        "support": 4318
+      },
+      "DOS_DDOS": {
+        "precision": 0.3434,
+        "recall": 0.4578,
+        "f1_score": 0.3924,
+        "support": 10304
+      },
+      "BRUTE_FORCE": {
+        "precision": 0.8442,
+        "recall": 0.9299,
+        "f1_score": 0.885,
+        "support": 30149
+      },
+      "BOTNET_C2_MIRAI": {
+        "precision": 0.213,
+        "recall": 0.3681,
+        "f1_score": 0.2698,
+        "support": 1160
+      }
+    },
+    "confusion_matrix": [
+      [
+        28043,
+        502,
+        7633,
+        909,
+        64
+      ],
+      [
+        69,
+        3078,
+        247,
+        796,
+        128
+      ],
+      [
+        1307,
+        382,
+        4717,
+        3135,
+        763
+      ],
+      [
+        208,
+        425,
+        856,
+        28037,
+        623
+      ],
+      [
+        11,
+        105,
+        284,
+        333,
+        427
+      ]
+    ],
+    "classes": [
+      "NORMAL",
+      "NETWORK_SCANNING",
+      "DOS_DDOS",
+      "BRUTE_FORCE",
+      "BOTNET_C2_MIRAI"
+    ]
+  },
+  "feature_importances": {
+    "packets_per_min": 0.0688,
+    "packets_per_sec": 0.1091,
+    "bytes_sent_kb": 0.1082,
+    "bytes_recv_kb": 0.071,
+    "packet_size_mean": 0.1004,
+    "packet_size_std": 0.062,
+    "connections_per_min": 0.068,
+    "unique_dest_ips": 0.0331,
+    "unique_dest_ports": 0.0423,
+    "tcp_udp_ratio": 0.0183,
+    "dns_queries_rate": 0.1604,
+    "upload_download_ratio": 0.1582
+  },
+  "bundle_path": "C:\\Users\\USER\\Desktop\\dsp\\models\\dsp_ml_bundle.joblib"
+}

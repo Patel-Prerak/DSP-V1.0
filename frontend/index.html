@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSP — Device Surveillance Platform &amp; LAN Deploy Manager</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=15" />
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">DSP Platform</div>
+          <div class="brand-sub">AI IoT Security &amp; LAN Deploy</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Core Operations</div>
+
+        <button class="nav-item active" data-view="overview" onclick="switchView('overview', 'Dashboard Overview', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="inventory" onclick="switchView('inventory', 'Connected Devices', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <span>Devices</span>
+        </button>
+
+        <button class="nav-item" data-view="lan-deploy" onclick="switchView('lan-deploy', 'LAN Deploy Manager', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </span>
+          <span>LAN Deploy Manager</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top:10px;">Security &amp; Analytics</div>
+
+        <button class="nav-item" data-view="malware-lab" onclick="switchView('malware-lab', 'Dynamic Malware &amp; PCAP Lab', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Dynamic Malware Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="topology" onclick="switchView('topology', '2-Tier Network Topology', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.6" x2="6.5" y2="16.4"/><line x1="13.5" y1="7.6" x2="17.5" y2="16.4"/></svg>
+          </span>
+          <span>Network Topology</span>
+        </button>
+
+        <button class="nav-item" data-view="ml-metrics" onclick="switchView('ml-metrics', 'ML Research Metrics', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span>ML Research Metrics</span>
+        </button>
+
+        <button class="nav-item" data-view="quarantine" onclick="switchView('quarantine', 'Quarantine &amp; Audit Logs', this)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span>Quarantine &amp; Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-glow"></div>
+        <div class="status-chip"><span class="dot-live"></span> Host Engine Ready</div>
+        <div id="sidebar-subnet" class="meta-line">Subnet: Detecting...</div>
+        <div id="sidebar-mode" class="meta-line">VLAN 999: Dry-Run</div>
+        <button class="btn-theme" onclick="toggleTheme()">
+          <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Dashboard Overview</h1>
+          <p class="view-desc">Zero-cloud IoT surveillance, Dual-Layer ML malware defense &amp; PowerShell WinRM LAN deployment</p>
+        </div>
+        <div class="topbar-controls">
+          <div id="last-scan-pill" class="top-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="last-scan-text">Live Session</span>
+          </div>
+          <button class="icon-bell" title="View Security Alerts" onclick="switchView('overview', 'Dashboard Overview', document.querySelectorAll('.nav-item')[0])">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="bell-dot" class="bell-dot hidden"></span>
+          </button>
+          <button id="btn-scan" class="btn btn-primary-cta" onclick="triggerScan()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Scan Network</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD OVERVIEW -->
+      <section id="view-overview" class="view active">
+        <!-- Row 1: 4 Compact Multi-Color Sparkline KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-row kpi-sky" onclick="filterDevices('all')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-sky">🌐</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Total Devices</span>
+                <div class="kpi-val" id="kpi-total">0</div>
+                <div class="kpi-sub">Active subnet hosts</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-sky" viewBox="0 0 138 48">
+              <defs>
+                <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/></linearGradient>
+                <clipPath id="clipSky"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+              </defs>
+              <g clip-path="url(#clipSky)">
+                <g id="spark-grid-sky"></g>
+                <g id="spark-bars-sky"></g>
+                <path id="spark-area-sky" d="" fill="url(#gSky)"/>
+                <path id="spark-line-sky" d="" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(2,132,199,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-sky" class="spark-ring" cx="130" cy="24" r="5" fill="rgba(56,189,248,0.40)"/>
+              <circle id="spark-dot-sky" cx="130" cy="24" r="2.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-coral" onclick="filterDevices('high')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-coral">⚠️</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">High / Critical Risk</span>
+                <div class="kpi-val" id="kpi-high">0</div>
+                <div class="kpi-sub">Overall risk score ≥ 55</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-coral" viewBox="0 0 138 48">
+              <defs>
+                <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185" stop-opacity="0.36"/><stop offset="100%" stop-color="#FB7185" stop-opacity="0.02"/></linearGradient>
+                <clipPath id="clipCoral"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+              </defs>
+              <g clip-path="url(#clipCoral)">
+                <g id="spark-grid-coral"></g>
+                <g id="spark-bars-coral"></g>
+                <path id="spark-area-coral" d="" fill="url(#gCoral)"/>
+                <path id="spark-line-coral" d="" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(225,29,72,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-coral" class="spark-ring" cx="130" cy="28" r="5" fill="rgba(251,113,133,0.40)"/>
+              <circle id="spark-dot-coral" cx="130" cy="28" r="2.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-cream" onclick="filterDevices('stealth')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-cream">🛡️</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Stealth / LAA Hosts</span>
+                <div class="kpi-val" id="kpi-stealth">0</div>
+                <div class="kpi-sub">Randomized MAC / silent</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-cream" viewBox="0 0 138 48">
+              <defs>
+                <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/><stop offset="100%" stop-color="#FBBF24" stop-opacity="0.02"/></linearGradient>
+                <clipPath id="clipCream"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+              </defs>
+              <g clip-path="url(#clipCream)">
+                <g id="spark-grid-cream"></g>
+                <g id="spark-bars-cream"></g>
+                <path id="spark-area-cream" d="" fill="url(#gCream)"/>
+                <path id="spark-line-cream" d="" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(217,119,6,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-cream" class="spark-ring" cx="130" cy="22" r="5" fill="rgba(251,191,36,0.42)"/>
+              <circle id="spark-dot-cream" cx="130" cy="22" r="2.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-mint" onclick="filterDevices('threats')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-mint">🦠</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">ML Malware Threats</span>
+                <div class="kpi-val" id="kpi-threats">0</div>
+                <div class="kpi-sub">Anomalous or C2 flows</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-mint" viewBox="0 0 138 48">
+              <defs>
+                <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.02"/></linearGradient>
+                <clipPath id="clipMint"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+              </defs>
+              <g clip-path="url(#clipMint)">
+                <g id="spark-grid-mint"></g>
+                <g id="spark-bars-mint"></g>
+                <path id="spark-area-mint" d="" fill="url(#gMint)"/>
+                <path id="spark-line-mint" d="" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(5,150,105,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-mint" class="spark-ring" cx="130" cy="26" r="5" fill="rgba(52,211,153,0.42)"/>
+              <circle id="spark-dot-mint" cx="130" cy="26" r="2.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Row 2: 3-Stage DSP Workflow (Block 1 Scanning + Block 2 ML Models) + Live Network Insights -->
+        <div class="bento-mid">
+          <div class="card pipeline-card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-peach">⚡</span>
+                <h3>DSP End-to-End Surveillance &amp; ML Workflow</h3>
+              </div>
+              <span class="badge badge-peach" id="pipeline-model-pill">UNSW-NB15 • IoT-23</span>
+            </div>
+
+            <div class="pipeline-body">
+              <!-- BLOCK 1: WHAT WE SCAN & IDENTIFY -->
+              <div class="pipe-col-inputs" id="block1-stack">
+                <div class="pipe-col-label">Block 1 • Scanning &amp; Identification</div>
+                <div class="input-node node-sky" data-stream="sky" onclick="triggerScan()">
+                  <span class="node-ic icon-sky">📡</span>
+                  <div class="node-txt"><strong>ARP + 0.35s TCP Scan</strong><small id="pipe-arp-sub">IP, MAC &amp; 15 IoT/OT ports</small></div>
+                  <span class="sig-bars bar-sky"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                </div>
+                <div class="input-node node-purple" data-stream="purple" onclick="switchView('inventory', 'Connected Devices', document.querySelectorAll('.nav-item')[1])">
+                  <span class="node-ic icon-purple">🏷️</span>
+                  <div class="node-txt"><strong>OUI &amp; Fingerbank ID</strong><small id="pipe-oui-sub">Vendor, OS &amp; device role</small></div>
+                  <span class="sig-bars bar-purple"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                </div>
+                <div class="input-node node-amber" data-stream="amber" onclick="filterDevices('stealth')">
+                  <span class="node-ic icon-cream">🕵️</span>
+                  <div class="node-txt"><strong>Stealth &amp; LAA Check</strong><small id="pipe-stealth-sub">Randomized MAC &amp; silent</small></div>
+                  <span class="sig-bars bar-amber"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                </div>
+                <div class="input-node node-coral" data-stream="coral" onclick="filterDevices('high')">
+                  <span class="node-ic icon-coral">🔓</span>
+                  <div class="node-txt"><strong>Port &amp; CVE Audit</strong><small id="pipe-cve-sub">Telnet/RDP &amp; default creds</small></div>
+                  <span class="sig-bars bar-coral"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                </div>
+                <div class="input-node node-mint" data-stream="mint" onclick="switchView('lan-deploy', 'LAN Deploy Manager', document.querySelectorAll('.nav-item')[2])">
+                  <span class="node-ic icon-mint">📦</span>
+                  <div class="node-txt"><strong>PowerShell WinRM (5985)</strong><small>PSSession, Software &amp; VMs</small></div>
+                  <span class="sig-bars bar-mint"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                </div>
+              </div>
+
+              <!-- Animated Multi-Color Bezier Data Transfer Hub -->
+              <svg class="pipe-svg" viewBox="0 0 72 270">
+                <defs>
+                  <filter id="pipeOrbGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="1.8" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Subtle base rails -->
+                <path id="pw-sky"    d="M0,34  C32,34  30,138 54,138" fill="none" stroke="rgba(56,189,248,0.34)" stroke-width="2"/>
+                <path id="pw-purple" d="M0,86  C32,86  32,138 54,138" fill="none" stroke="rgba(168,85,247,0.34)" stroke-width="2"/>
+                <path id="pw-amber"  d="M0,138 L54,138"                 fill="none" stroke="rgba(245,158,11,0.38)" stroke-width="2.2"/>
+                <path id="pw-coral"  d="M0,190 C32,190 32,138 54,138" fill="none" stroke="rgba(251,113,133,0.34)" stroke-width="2"/>
+                <path id="pw-mint"   d="M0,242 C32,242 30,138 54,138" fill="none" stroke="rgba(16,185,129,0.34)" stroke-width="2"/>
+                <path id="pw-out"    d="M54,138 L72,138"                fill="none" stroke="rgba(0,140,149,0.40)" stroke-width="2.6"/>
+
+                <!-- Continuous animated dashed current overlays -->
+                <path class="wire-stream" d="M0,34  C32,34  30,138 54,138" fill="none" stroke="#0284C7" stroke-width="2"/>
+                <path class="wire-stream" d="M0,86  C32,86  32,138 54,138" fill="none" stroke="#9333EA" stroke-width="2" style="animation-delay:-0.25s"/>
+                <path class="wire-stream" d="M0,138 L54,138"                 fill="none" stroke="#D97706" stroke-width="2.2" style="animation-delay:-0.5s"/>
+                <path class="wire-stream" d="M0,190 C32,190 32,138 54,138" fill="none" stroke="#E11D48" stroke-width="2" style="animation-delay:-0.75s"/>
+                <path class="wire-stream" d="M0,242 C32,242 30,138 54,138" fill="none" stroke="#059669" stroke-width="2" style="animation-delay:-0.4s"/>
+                <path id="pw-out-stream" class="wire-stream wire-fast" d="M54,138 L72,138" fill="none" stroke="#008C95" stroke-width="2.4"/>
+
+                <!-- Traveling live data packets Block 1 -> Chip -> Block 2 -->
+                <circle r="3.4" fill="#38BDF8" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" begin="0s"><mpath href="#pw-sky"/></animateMotion>
+                </circle>
+                <circle r="2.5" fill="#7DD3FC">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" begin="1.8s"><mpath href="#pw-sky"/></animateMotion>
+                </circle>
+
+                <circle r="3.4" fill="#A855F7" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="3.9s" repeatCount="indefinite" begin="0.6s"><mpath href="#pw-purple"/></animateMotion>
+                </circle>
+                <circle r="2.5" fill="#D8B4FE">
+                  <animateMotion dur="3.9s" repeatCount="indefinite" begin="2.55s"><mpath href="#pw-purple"/></animateMotion>
+                </circle>
+
+                <circle r="3.5" fill="#F59E0B" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="3.2s" repeatCount="indefinite" begin="0.3s"><mpath href="#pw-amber"/></animateMotion>
+                </circle>
+                <circle r="2.5" fill="#FDE68A">
+                  <animateMotion dur="3.2s" repeatCount="indefinite" begin="1.9s"><mpath href="#pw-amber"/></animateMotion>
+                </circle>
+
+                <circle r="3.4" fill="#FB7185" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="3.8s" repeatCount="indefinite" begin="1.0s"><mpath href="#pw-coral"/></animateMotion>
+                </circle>
+                <circle r="2.5" fill="#FECDD3">
+                  <animateMotion dur="3.8s" repeatCount="indefinite" begin="2.9s"><mpath href="#pw-coral"/></animateMotion>
+                </circle>
+
+                <circle r="3.4" fill="#10B981" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="3.7s" repeatCount="indefinite" begin="0.4s"><mpath href="#pw-mint"/></animateMotion>
+                </circle>
+                <circle r="2.5" fill="#6EE7B7">
+                  <animateMotion dur="3.7s" repeatCount="indefinite" begin="2.25s"><mpath href="#pw-mint"/></animateMotion>
+                </circle>
+
+                <!-- Outbound fused stream from Hub Chip into Block 2 -->
+                <circle id="amb-out-1" r="3.6" fill="#008C95" filter="url(#pipeOrbGlow)">
+                  <animateMotion dur="1.65s" repeatCount="indefinite" begin="0s"><mpath href="#pw-out"/></animateMotion>
+                </circle>
+                <circle id="amb-out-2" r="2.4" fill="#B9F0E8">
+                  <animateMotion dur="1.65s" repeatCount="indefinite" begin="0.82s"><mpath href="#pw-out"/></animateMotion>
+                </circle>
+
+                <!-- Synchronized Big Data Chunks fired top-to-bottom 1-by-1 -->
+                <g opacity="0">
+                  <circle r="8.2" fill="#38BDF8" opacity="0.38"/><circle r="4.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.4"/>
+                  <animate id="burst-fade-sky" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.05s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-sky" dur="1.05s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1"><mpath href="#pw-sky"/></animateMotion>
+                </g>
+                <g opacity="0">
+                  <circle r="8.2" fill="#C084FC" opacity="0.38"/><circle r="4.8" fill="#9333EA" stroke="#FFFFFF" stroke-width="1.4"/>
+                  <animate id="burst-fade-purple" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.05s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-purple" dur="1.05s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1"><mpath href="#pw-purple"/></animateMotion>
+                </g>
+                <g opacity="0">
+                  <circle r="8.4" fill="#FBBF24" opacity="0.42"/><circle r="4.9" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+                  <animate id="burst-fade-amber" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.0s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-amber" dur="1.0s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1"><mpath href="#pw-amber"/></animateMotion>
+                </g>
+                <g opacity="0">
+                  <circle r="8.2" fill="#FB7185" opacity="0.38"/><circle r="4.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.4"/>
+                  <animate id="burst-fade-coral" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.05s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-coral" dur="1.05s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1"><mpath href="#pw-coral"/></animateMotion>
+                </g>
+                <g opacity="0">
+                  <circle r="8.2" fill="#34D399" opacity="0.38"/><circle r="4.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.4"/>
+                  <animate id="burst-fade-mint" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.05s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-mint" dur="1.05s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.35 0 0.2 1"><mpath href="#pw-mint"/></animateMotion>
+                </g>
+                <g opacity="0">
+                  <circle id="burst-out-halo" r="9" fill="#B9F0E8" opacity="0.55"/><circle id="burst-out-core" r="5.2" fill="#008C95" stroke="#FFFFFF" stroke-width="1.6"/>
+                  <animate id="burst-fade-out" attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="0.75s" begin="indefinite"/>
+                  <animateMotion id="burst-mot-out" dur="0.75s" begin="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.2 1"><mpath href="#pw-out"/></animateMotion>
+                </g>
+
+                <!-- Central Junction ML Hub -->
+                <circle id="pipe-hub-aura" class="hub-aura" cx="54" cy="138" r="14" fill="rgba(0,140,149,0.24)"/>
+                <rect id="pipe-hub-chip" class="hub-chip" x="44" y="125" width="20" height="26" rx="6" fill="#008C95"/>
+                <circle class="hub-core" cx="54" cy="138" r="4.2" fill="#FFFFFF"/>
+              </svg>
+
+              <!-- BLOCK 2: MODELS & ANALYSIS ENGINES -->
+              <div class="pipe-core" id="block2-core">
+                <div class="core-title">
+                  <span class="core-ic">🧠</span>
+                  <span>Block 2 • ML Models &amp; Risk Engines</span>
+                </div>
+                <div class="core-grid-2x2">
+                  <div class="core-tile tile-sky" onclick="openOtherAndSwitch('ml-metrics', 'ML Research Metrics')">
+                    <span class="tile-tag tag-sky">Model 1 • L1 Gate</span>
+                    <strong>Isolation Forest</strong>
+                    <small>150 trees • Unsupervised zero-day anomaly detector</small>
+                  </div>
+                  <div class="core-tile tile-purple" onclick="openOtherAndSwitch('ml-metrics', 'ML Research Metrics')">
+                    <span class="tile-tag tag-purple">Model 2 • L2 Ensemble</span>
+                    <strong>RF + HistGBM</strong>
+                    <small>5-class attack classifier • 0.9641 ROC-AUC</small>
+                  </div>
+                  <div class="core-tile tile-mint" onclick="openOtherAndSwitch('malware-lab', 'Dynamic Malware &amp; PCAP Lab')">
+                    <span class="tile-tag tag-mint">Baseline Engine</span>
+                    <strong>Per-Device EMA</strong>
+                    <small>12 flow features • Multi-x surge alerts</small>
+                  </div>
+                  <div class="core-tile tile-peach" onclick="openOtherAndSwitch('quarantine', 'Quarantine &amp; Audit Logs')">
+                    <span class="tile-tag tag-peach">Risk &amp; Action</span>
+                    <strong>0–100 Fusion &amp; SDN</strong>
+                    <small>40% Static + 60% ML • VLAN 999 / Gemini</small>
+                  </div>
+                </div>
+                <div class="core-pills">
+                  <span class="mini-pill pill-c-sky">177.5K Train Flows</span>
+                  <span class="mini-pill pill-c-purple">83.0K Test Flows</span>
+                  <span class="mini-pill pill-c-mint">0.076ms / flow</span>
+                  <span class="mini-pill pill-c-peach">WinRM PowerShell</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Insights (Mini Topology + Donut Distribution) -->
+          <div class="card insights-card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-sky">🕸️</span>
+                <h3>Network Insights</h3>
+              </div>
+              <button class="pill-btn" onclick="openOtherAndSwitch('topology', '2-Tier Network Topology')">Live Map →</button>
+            </div>
+
+            <div class="mini-topo-wrap">
+              <svg id="mini-topology-svg" viewBox="0 0 380 165" class="mini-topo-svg"></svg>
+            </div>
+
+            <div class="dist-section">
+              <div class="dist-title">Device Distribution</div>
+              <div class="dist-row">
+                <div class="donut-wrap">
+                  <svg id="dist-donut-svg" viewBox="0 0 120 120" width="110" height="110"></svg>
+                  <div class="donut-center">
+                    <strong id="donut-total">0</strong>
+                    <small>Devices</small>
+                  </div>
+                </div>
+                <div id="dist-legend" class="dist-legend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: BLOCK 3 (Live Findings & Alerts) + ML Posture Chart + Multi-Color Quick Actions -->
+        <div class="bento-bot">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-coral">🔍</span>
+                <h3>Block 3 • Live Scan &amp; ML Findings</h3>
+              </div>
+              <button class="pill-btn pill-coral-btn" onclick="openOtherAndSwitch('malware-lab', 'Dynamic Malware &amp; PCAP Lab')">Explainable AI →</button>
+            </div>
+            <div id="alerts-list" class="alerts-list">
+              <div class="alert-ok">✅ All monitored devices are operating within learned baselines.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-purple">📊</span>
+                <h3>ML Model &amp; Risk Posture</h3>
+              </div>
+              <span id="posture-badge" class="badge badge-purple">ROC-AUC 0.964</span>
+            </div>
+            <div id="posture-chart-wrap" class="posture-wrap">
+              <svg id="posture-svg" viewBox="0 0 340 140" class="posture-svg"></svg>
+            </div>
+            <div id="overview-ml-mini" class="meta-summary">Loading model metrics...</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-mint">⚡</span>
+                <h3>Quick Actions</h3>
+              </div>
+              <span class="badge badge-mint">Host-Only</span>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-tile qt-peach" onclick="switchView('lan-deploy', 'LAN Deploy Manager', document.querySelectorAll('.nav-item')[2])">
+                <span class="qt-ic">🚀</span>
+                <strong>LAN Deploy Manager</strong>
+                <small>WinRM + Software &amp; VMs</small>
+              </button>
+              <button class="quick-tile qt-sky" onclick="switchView('inventory', 'Connected Devices', document.querySelectorAll('.nav-item')[1])">
+                <span class="qt-ic">💻</span>
+                <strong>Device Inventory</strong>
+                <small>Inspect &amp; Quarantine</small>
+              </button>
+              <button class="quick-tile qt-mint" onclick="openOtherAndSwitch('malware-lab', 'Dynamic Malware &amp; PCAP Lab')">
+                <span class="qt-ic">🧪</span>
+                <strong>PCAP / Malware Lab</strong>
+                <small>Scapy + Dual-Layer ML</small>
+              </button>
+              <button class="quick-tile qt-purple" onclick="openOtherAndSwitch('ml-metrics', 'ML Research Metrics')">
+                <span class="qt-ic">📈</span>
+                <strong>ML Research Metrics</strong>
+                <small>Confusion Matrix &amp; F1</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DEVICES -->
+      <section id="view-inventory" class="view">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-row kpi-sky" onclick="filterDevices('all')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-sky">💻</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Discovered Endpoints</span>
+                <div class="kpi-val" id="inv-kpi-total">0</div>
+                <div class="kpi-sub">Active LAN hosts</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-inv-sky" viewBox="0 0 138 48">
+              <defs><linearGradient id="gInvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/></linearGradient><clipPath id="clipInvSky"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath></defs>
+              <g clip-path="url(#clipInvSky)"><g id="spark-grid-inv-sky"></g><g id="spark-bars-inv-sky"></g><path id="spark-area-inv-sky" d="" fill="url(#gInvSky)"/><path id="spark-line-inv-sky" d="" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(2,132,199,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-inv-sky" class="spark-ring" cx="130" cy="43" r="5" fill="rgba(56,189,248,0.40)"/>
+              <circle id="spark-dot-inv-sky" cx="130" cy="43" r="2.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-coral" onclick="filterDevices('high')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-coral">⚠️</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Critical / High Risk</span>
+                <div class="kpi-val" id="inv-kpi-high">0</div>
+                <div class="kpi-sub">Overall risk score ≥ 55</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-inv-coral" viewBox="0 0 138 48">
+              <defs><linearGradient id="gInvCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185" stop-opacity="0.36"/><stop offset="100%" stop-color="#FB7185" stop-opacity="0.02"/></linearGradient><clipPath id="clipInvCoral"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath></defs>
+              <g clip-path="url(#clipInvCoral)"><g id="spark-grid-inv-coral"></g><g id="spark-bars-inv-coral"></g><path id="spark-area-inv-coral" d="" fill="url(#gInvCoral)"/><path id="spark-line-inv-coral" d="" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(225,29,72,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-inv-coral" class="spark-ring" cx="130" cy="43" r="5" fill="rgba(251,113,133,0.40)"/>
+              <circle id="spark-dot-inv-coral" cx="130" cy="43" r="2.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-cream" onclick="filterDevices('stealth')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-cream">🛡️</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Stealth / LAA Hosts</span>
+                <div class="kpi-val" id="inv-kpi-stealth">0</div>
+                <div class="kpi-sub">Randomized MAC / silent</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-inv-cream" viewBox="0 0 138 48">
+              <defs><linearGradient id="gInvCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/><stop offset="100%" stop-color="#FBBF24" stop-opacity="0.02"/></linearGradient><clipPath id="clipInvCream"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath></defs>
+              <g clip-path="url(#clipInvCream)"><g id="spark-grid-inv-cream"></g><g id="spark-bars-inv-cream"></g><path id="spark-area-inv-cream" d="" fill="url(#gInvCream)"/><path id="spark-line-inv-cream" d="" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(217,119,6,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-inv-cream" class="spark-ring" cx="130" cy="43" r="5" fill="rgba(251,191,36,0.42)"/>
+              <circle id="spark-dot-inv-cream" cx="130" cy="43" r="2.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+
+          <div class="kpi-card kpi-row kpi-purple" onclick="filterDevices('quarantined')">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-purple">🔒</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Flagged / VLAN 999</span>
+                <div class="kpi-val" id="inv-kpi-flagged">0</div>
+                <div class="kpi-sub">Suspicious or quarantined</div>
+              </div>
+            </div>
+            <svg class="sparkline" id="spark-inv-purple" viewBox="0 0 138 48">
+              <defs><linearGradient id="gInvPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A855F7" stop-opacity="0.34"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0.02"/></linearGradient><clipPath id="clipInvPurple"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath></defs>
+              <g clip-path="url(#clipInvPurple)"><g id="spark-grid-inv-purple"></g><g id="spark-bars-inv-purple"></g><path id="spark-area-inv-purple" d="" fill="url(#gInvPurple)"/><path id="spark-line-inv-purple" d="" fill="none" stroke="#9333EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(147,51,234,0.28)" stroke-dasharray="2 2"/>
+              <circle id="spark-ring-inv-purple" class="spark-ring" cx="130" cy="43" r="5" fill="rgba(168,85,247,0.40)"/>
+              <circle id="spark-dot-inv-purple" cx="130" cy="43" r="2.8" fill="#9333EA" stroke="#FFFFFF" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap;">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-sky">📡</span>
+              <h3>Connected Network Endpoints</h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="chip-filter-bar" id="inv-quick-chips">
+                <button class="filter-chip active" onclick="CURRENT_FILTER='all';document.getElementById('quick-filter').value='all';renderTable()">All</button>
+                <button class="filter-chip" onclick="CURRENT_FILTER='high';document.getElementById('quick-filter').value='high';renderTable()">High Risk</button>
+                <button class="filter-chip" onclick="CURRENT_FILTER='stealth';document.getElementById('quick-filter').value='stealth';renderTable()">Stealth / LAA</button>
+                <button class="filter-chip" onclick="CURRENT_FILTER='threats';document.getElementById('quick-filter').value='threats';renderTable()">ML Threats</button>
+                <button class="filter-chip" onclick="CURRENT_FILTER='quarantined';document.getElementById('quick-filter').value='quarantined';renderTable()">Quarantined</button>
+              </div>
+              <span id="inv-count-badge" class="badge badge-sky">0 devices</span>
+              <a class="btn btn-outline btn-sm" href="/api/export/devices.csv" download>📥 Export CSV</a>
+              <a class="btn btn-outline btn-sm" href="/api/export/report?print=1" target="_blank">🖨️ PDF Report</a>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input id="search-input" type="text" placeholder="🔍 Search IP, Device Name, MAC, Vendor, Category, or ML Class..." oninput="renderTable()" />
+            <select id="risk-filter" onchange="renderTable()" style="max-width:155px;">
+              <option value="all">All Risk Levels</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="quick-filter" onchange="CURRENT_FILTER=this.value;renderTable()" style="max-width:170px;">
+              <option value="all">All Devices</option>
+              <option value="high">High / Critical Risk</option>
+              <option value="stealth">Stealth / LAA Hosts</option>
+              <option value="threats">ML Malware Threats</option>
+              <option value="quarantined">Quarantined (VLAN 999)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>IP &amp; VLAN</th>
+                  <th>MAC Address</th>
+                  <th>Vendor</th>
+                  <th>Device Name</th>
+                  <th>Device Type</th>
+                  <th>Ports</th>
+                  <th>Visibility</th>
+                  <th>ML Status</th>
+                  <th>Risk Score</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="device-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: LAN DEPLOY MANAGER (PowerShell WinRM — Dashboard Aesthetic) -->
+      <section id="view-lan-deploy" class="view">
+        <div class="subtab-bar-wrap">
+          <div class="subtabs subtabs-pill">
+            <button class="subtab active" onclick="switchLanTab('deploy', this)">⚡ WinRM Deployment</button>
+            <button class="subtab" onclick="switchLanTab('onboarding', this); loadLanOnboarding()">🧰 Host &amp; Client Setup</button>
+            <button class="subtab" onclick="switchLanTab('history', this); loadLanHistory()">🕘 Deployment History</button>
+            <button class="subtab" onclick="switchLanTab('settings', this); loadLanInfo()">⚙️ Hub &amp; WinRM Settings</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="lan-winrm-badge" class="badge badge-sky">Host WinRM: Checking...</span>
+            <span id="lan-hub-badge" class="badge badge-peach">Hub: Detecting...</span>
+          </div>
+        </div>
+
+        <div id="lan-tab-deploy" class="lan-tab active">
+          <!-- Row 1: 4 Compact Conveyor Sparkline KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-row kpi-sky" onclick="scanLanClients()">
+              <div class="kpi-left">
+                <span class="kpi-icon-box icon-sky">🖥️</span>
+                <div class="kpi-text-col">
+                  <span class="kpi-title">Discovered Targets</span>
+                  <div class="kpi-val" id="lan-kpi-targets">0</div>
+                  <div class="kpi-sub">Scanned &amp; Hub subnets</div>
+                </div>
+              </div>
+              <svg class="sparkline" id="spark-lan-sky" viewBox="0 0 138 48">
+                <defs>
+                  <linearGradient id="gLanSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/></linearGradient>
+                  <clipPath id="clipLanSky"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#clipLanSky)">
+                  <g id="spark-grid-lan-sky"></g>
+                  <g id="spark-bars-lan-sky"></g>
+                  <path id="spark-area-lan-sky" d="" fill="url(#gLanSky)"/>
+                  <path id="spark-line-lan-sky" d="" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(2,132,199,0.28)" stroke-dasharray="2 2"/>
+                <circle id="spark-ring-lan-sky" class="spark-ring" cx="130" cy="24" r="5" fill="rgba(56,189,248,0.40)"/>
+                <circle id="spark-dot-lan-sky" cx="130" cy="24" r="2.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <div class="kpi-card kpi-row kpi-mint">
+              <div class="kpi-left">
+                <span class="kpi-icon-box icon-mint">🛡️</span>
+                <div class="kpi-text-col">
+                  <span class="kpi-title">WinRM Ready</span>
+                  <div class="kpi-val" id="lan-kpi-ready">0</div>
+                  <div class="kpi-sub">Port 5985 remote ready</div>
+                </div>
+              </div>
+              <svg class="sparkline" id="spark-lan-mint" viewBox="0 0 138 48">
+                <defs>
+                  <linearGradient id="gLanMint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/><stop offset="100%" stop-color="#34D399" stop-opacity="0.02"/></linearGradient>
+                  <clipPath id="clipLanMint"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#clipLanMint)">
+                  <g id="spark-grid-lan-mint"></g>
+                  <g id="spark-bars-lan-mint"></g>
+                  <path id="spark-area-lan-mint" d="" fill="url(#gLanMint)"/>
+                  <path id="spark-line-lan-mint" d="" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(5,150,105,0.28)" stroke-dasharray="2 2"/>
+                <circle id="spark-ring-lan-mint" class="spark-ring" cx="130" cy="26" r="5" fill="rgba(52,211,153,0.42)"/>
+                <circle id="spark-dot-lan-mint" cx="130" cy="26" r="2.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <div class="kpi-card kpi-row kpi-cream">
+              <div class="kpi-left">
+                <span class="kpi-icon-box icon-cream">📦</span>
+                <div class="kpi-text-col">
+                  <span class="kpi-title">Active Deployments</span>
+                  <div class="kpi-val" id="lan-kpi-active">0</div>
+                  <div class="kpi-sub">Currently running jobs</div>
+                </div>
+              </div>
+              <svg class="sparkline" id="spark-lan-cream" viewBox="0 0 138 48">
+                <defs>
+                  <linearGradient id="gLanCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/><stop offset="100%" stop-color="#FBBF24" stop-opacity="0.02"/></linearGradient>
+                  <clipPath id="clipLanCream"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#clipLanCream)">
+                  <g id="spark-grid-lan-cream"></g>
+                  <g id="spark-bars-lan-cream"></g>
+                  <path id="spark-area-lan-cream" d="" fill="url(#gLanCream)"/>
+                  <path id="spark-line-lan-cream" d="" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(217,119,6,0.28)" stroke-dasharray="2 2"/>
+                <circle id="spark-ring-lan-cream" class="spark-ring" cx="130" cy="22" r="5" fill="rgba(251,191,36,0.42)"/>
+                <circle id="spark-dot-lan-cream" cx="130" cy="22" r="2.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <div class="kpi-card kpi-row kpi-purple" onclick="switchLanTab('history', document.querySelectorAll('#view-lan-deploy .subtab')[2]); loadLanHistory();">
+              <div class="kpi-left">
+                <span class="kpi-icon-box icon-purple">✅</span>
+                <div class="kpi-text-col">
+                  <span class="kpi-title">Successful Jobs</span>
+                  <div class="kpi-val" id="lan-kpi-success">0</div>
+                  <div class="kpi-sub">Verified completions</div>
+                </div>
+              </div>
+              <svg class="sparkline" id="spark-lan-purple" viewBox="0 0 138 48">
+                <defs>
+                  <linearGradient id="gLanPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A855F7" stop-opacity="0.34"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0.02"/></linearGradient>
+                  <clipPath id="clipLanPurple"><rect x="0" y="0" width="130" height="48" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#clipLanPurple)">
+                  <g id="spark-grid-lan-purple"></g>
+                  <g id="spark-bars-lan-purple"></g>
+                  <path id="spark-area-lan-purple" d="" fill="url(#gLanPurple)"/>
+                  <path id="spark-line-lan-purple" d="" fill="none" stroke="#9333EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <line x1="130" y1="4" x2="130" y2="44" stroke="rgba(147,51,234,0.28)" stroke-dasharray="2 2"/>
+                <circle id="spark-ring-lan-purple" class="spark-ring" cx="130" cy="24" r="5" fill="rgba(168,85,247,0.40)"/>
+                <circle id="spark-dot-lan-purple" cx="130" cy="24" r="2.8" fill="#9333EA" stroke="#FFFFFF" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Row 2: 1. Network Targets & Discovery + 2. Deployment Package Repository -->
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-sky">🌐</span>
+                  <h3>1. Network Targets &amp; Discovery</h3>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="lan-conn-badge" class="status-pill-dot badge-cream"><span class="dot-sm dot-amber"></span>Standby</span>
+                  <button class="btn btn-outline btn-sm" onclick="scanLanClients()">🔄</button>
+                </div>
+              </div>
+
+              <div class="lan-nic-chip">
+                <span>🔗</span>
+                <select id="lan-iface-select" onchange="if(this.value) document.getElementById('lan-subnet-input').value=this.value;">
+                  <option value="">Detecting active LAN interfaces...</option>
+                </select>
+              </div>
+
+              <div class="toolbar" style="margin-bottom:8px;">
+                <input id="lan-search-input" type="text" placeholder="🔍 Search target computer or IP..." oninput="renderLanClients()" />
+                <input id="lan-subnet-input" type="text" style="max-width:165px;flex:0.65;" placeholder="e.g. 192.168.1.0/24" />
+                <button id="btn-lan-scan" class="btn btn-primary-cta btn-sm" onclick="scanLanClients()">Scan WinRM</button>
+              </div>
+
+              <div class="toolbar" style="margin-bottom:8px;">
+                <input id="lan-add-ip" type="text" placeholder="Add target IP manually (e.g. 192.168.1.50)" />
+                <button class="btn btn-sky btn-sm" onclick="addManualTarget()">➕ Add Target</button>
+              </div>
+
+              <div class="toolbar" style="justify-content:space-between;margin-bottom:8px;align-items:center;">
+                <label class="chk" style="font-size:0.8rem;font-weight:600;"><input type="checkbox" id="lan-select-all" onchange="toggleSelectAllClients(this.checked)" /> Select All Targets</label>
+                <span id="lan-selected-count" class="badge badge-sky">0 selected</span>
+              </div>
+
+              <div class="table-wrap" style="max-height:260px;overflow-y:auto;">
+                <table>
+                  <thead>
+                    <tr><th></th><th>Computer</th><th>IP Address</th><th>WinRM Status</th><th>Audit</th></tr>
+                  </thead>
+                  <tbody id="lan-clients-tbody">
+                    <tr><td colspan="5" class="muted">Click &quot;Scan WinRM&quot; to discover PowerShell-ready clients &amp; Hub nodes.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-purple">📦</span>
+                  <h3>2. Deployment Package Repository</h3>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="lan-total-size" class="badge badge-sky">0 B</span>
+                  <button class="btn btn-primary-cta btn-sm" onclick="triggerPrimaryRepoUpload()">➕ Upload Package</button>
+                </div>
+              </div>
+
+              <div class="subtabs subtabs-pill" style="margin-bottom:12px;">
+                <button id="mode-btn-hub" class="subtab active" onclick="switchPayloadMode('hub', this)">💿 Software &amp; VMs (Hub)</button>
+                <button id="mode-btn-files" class="subtab" onclick="switchPayloadMode('files', this)">📂 Files &amp; Folders</button>
+              </div>
+
+              <!-- MODE A: Hub Software Packages & VirtualBox OVAs -->
+              <div id="payload-panel-hub">
+                <div class="hub-section-head">
+                  <strong>Software Packages (<code>.exe</code> / <code>.msi</code>)</strong>
+                  <button class="btn btn-outline btn-sm" onclick="document.getElementById('hub-sw-upload').click()">➕ Upload Installer</button>
+                  <input type="file" id="hub-sw-upload" accept=".exe,.msi" multiple hidden onchange="uploadToHub('software', this.files)" />
+                </div>
+                <div id="hub-software-list" class="file-list" style="margin-bottom:10px;">
+                  <div class="empty-msg">Loading installers from DeployShare\Software...</div>
+                </div>
+
+                <div class="hub-section-head">
+                  <strong>VirtualBox Appliances (<code>.ova</code>)</strong>
+                  <button class="btn btn-outline btn-sm" onclick="document.getElementById('hub-vm-upload').click()">➕ Upload .OVA</button>
+                  <input type="file" id="hub-vm-upload" accept=".ova" hidden onchange="uploadToHub('vms', this.files)" />
+                </div>
+                <div id="hub-vm-list" class="file-list">
+                  <div class="empty-msg">Loading .ova appliances from DeployShare\VMs...</div>
+                </div>
+              </div>
+
+              <!-- MODE B: Arbitrary Files & Folders via WinRM PSSession -->
+              <div id="payload-panel-files" style="display:none;">
+                <div id="drop-zone" class="drop-zone">
+                  <div>📂 Drag &amp; drop files or folders here</div>
+                  <div class="drop-actions">
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('lan-file-input').click()">Browse Files</button>
+                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('lan-folder-input').click()">Browse Folder</button>
+                    <button class="btn btn-sky btn-sm" onclick="openLocalBrowser()">Pick from Host PC</button>
+                  </div>
+                  <input type="file" id="lan-file-input" multiple hidden onchange="handleFilePick(this.files)" />
+                  <input type="file" id="lan-folder-input" webkitdirectory multiple hidden onchange="handleFilePick(this.files)" />
+                </div>
+                <div id="lan-selected-files" class="file-list">
+                  <div class="empty-msg">No files or folders selected yet.</div>
+                </div>
+              </div>
+
+              <div class="repo-storage-bar">
+                <span style="font-weight:700;color:var(--muted);">🗄️ Hub Footprint</span>
+                <div class="repo-track"><div id="hub-storage-fill" class="repo-fill" style="width:12%;"></div></div>
+                <strong id="hub-storage-text" style="font-size:0.76rem;white-space:nowrap;">0 B</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: 3. Deployment Control Center -->
+          <div class="card" style="margin-top:14px;">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-peach">🚀</span>
+                <div>
+                  <h3>3. WinRM Deployment Control Center</h3>
+                  <div class="kpi-sub">Choose an operation and execute across selected Windows 10/11 targets</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button id="btn-lan-retry" class="btn btn-peach btn-sm" onclick="retryFailedClients()" style="display:none;">🔄 Retry Failed</button>
+                <button id="btn-lan-cancel" class="btn btn-coral btn-sm" onclick="cancelLanDeploy()" style="display:none;">🛑 Cancel Job</button>
+              </div>
+            </div>
+
+            <div class="lan-control-shell">
+              <div class="lan-op-grid">
+                <button id="btn-hub-stage" class="lan-op-card op-sky" onclick="runHubPipeline('stage')">
+                  <span class="lan-op-ic icon-sky">📦</span>
+                  <strong>Stage Payloads</strong>
+                  <small>Copy Hub packages over WinRM</small>
+                </button>
+                <button id="btn-hub-install" class="lan-op-card op-cream" onclick="runHubPipeline('install')">
+                  <span class="lan-op-ic icon-cream">⚙️</span>
+                  <strong>Install Packages</strong>
+                  <small>Run silent /S /qn installation</small>
+                </button>
+                <button id="btn-hub-both" class="lan-op-card op-mint" onclick="runHubPipeline('stage_and_install')">
+                  <span class="lan-op-ic icon-mint">🖥️</span>
+                  <strong>Stage &amp; Install / OVA</strong>
+                  <small>1-Click software &amp; VM setup</small>
+                </button>
+                <button id="btn-file-op-card" class="lan-op-card op-purple" onclick="triggerFilesOrSwitch()">
+                  <span class="lan-op-ic icon-purple">📂</span>
+                  <strong>Transfer Files</strong>
+                  <small>Copy custom files &amp; folders</small>
+                </button>
+              </div>
+
+              <div class="lan-summary-rail">
+                <div class="lan-stat-mini">
+                  <label>👥 Selected Targets</label>
+                  <strong id="lan-ctrl-targets">0</strong>
+                  <small id="lan-ctrl-targets-note">Pick endpoints above</small>
+                </div>
+                <div class="lan-stat-mini" style="flex:1;">
+                  <label>📦 Selected Payload</label>
+                  <strong id="lan-ctrl-pkg" style="font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;">None</strong>
+                  <small id="lan-ctrl-pkg-note">✓ Ready for WinRM</small>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <button id="btn-deploy-now" class="btn btn-primary-cta" onclick="executePrimaryDeploy()">▶ Deploy Now</button>
+                  <button id="btn-file-deploy" class="btn btn-sky btn-sm" onclick="startLanDeploy()" style="display:none;">🚀 Deploy Custom Files</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="file-dest-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+              <div class="dest-grid">
+                <div class="form-group">
+                  <label>Target Destination on Each Client (Resolved via WinRM)</label>
+                  <select id="lan-dest-type" onchange="document.getElementById('lan-custom-wrap').style.display = this.value === 'custom' ? 'block' : 'none'">
+                    <option value="deploy_files">C:\Deploy\Files (Persistent Staging Root)</option>
+                    <option value="user_desktop">Current User's Desktop (Active Console User)</option>
+                    <option value="user_downloads">Current User's Downloads (Active Console User)</option>
+                    <option value="public_desktop">Public Desktop (All Users)</option>
+                    <option value="custom">Custom Destination Path (e.g. D:\ClassFiles)</option>
+                  </select>
+                </div>
+                <div class="form-group" id="lan-custom-wrap" style="display:none;">
+                  <label>Custom Path (must include drive letter)</label>
+                  <input id="lan-custom-path" type="text" placeholder="D:\ClassFiles\Week01" />
+                </div>
+              </div>
+              <div class="deploy-opts" style="margin-bottom:0;">
+                <label class="chk"><input type="checkbox" id="lan-overwrite" /> Overwrite existing files</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: 4. Live Deployment & Verification + 5. Analytics & History -->
+          <div class="lan-bottom-split">
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-mint">⚡</span>
+                  <h3>4. Live Deployment &amp; Verification</h3>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="lan-job-badge" class="badge badge-sky">Idle</span>
+                  <span class="status-pill-dot badge-mint"><span class="dot-sm dot-green"></span>Monitoring</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Computer</th><th>IP</th><th>Status</th><th>Progress / Speed</th><th>Resolved Path</th><th>Verification</th></tr>
+                  </thead>
+                  <tbody id="lan-progress-tbody">
+                    <tr><td colspan="6" class="muted">No active deployment job.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:12px;">
+                <div class="hub-section-head">
+                  <strong>Live PowerShell WinRM Execution Log</strong>
+                  <button class="btn btn-outline btn-sm" onclick="document.getElementById('lan-console-log').textContent=''">Clear Log</button>
+                </div>
+                <pre id="lan-console-log" class="code-box" style="max-height:175px;margin-top:6px;">Ready for PowerShell WinRM staging &amp; remote installation.</pre>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-sky">📊</span>
+                  <h3>5. Analytics &amp; Recent Activity</h3>
+                </div>
+                <button class="pill-btn" onclick="loadLanAnalytics()">Refresh ↻</button>
+              </div>
+
+              <div class="analytics-kpis">
+                <div class="analytics-donut-wrap">
+                  <div class="analytics-ring-box">
+                    <svg viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="6"/>
+                      <circle id="lan-donut-arc" cx="32" cy="32" r="26" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+                    </svg>
+                    <div id="lan-donut-pct" class="analytics-ring-pct">0%</div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.74rem;font-weight:700;color:var(--muted);">Success Rate</div>
+                    <div id="lan-donut-sub" style="font-size:0.78rem;font-weight:700;">0 / 0 targets</div>
+                  </div>
+                </div>
+
+                <div class="lan-stat-mini">
+                  <label>📜 Total Runs</label>
+                  <strong id="lan-avg-meta">0 jobs</strong>
+                  <small id="lan-last-job-type">WinRM Hub</small>
+                </div>
+
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Recent Jobs</div>
+                  <div id="lan-recent-activity" class="analytics-activity">
+                    <div class="muted" style="margin:0;font-size:0.73rem;">No runs recorded yet.</div>
+                  </div>
+                </div>
+              </div>
+
+              <svg id="lan-analytics-trend-svg" class="trend-svg" viewBox="0 0 360 64"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="lan-tab-onboarding" class="lan-tab">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-sky">🖥️</span>
+                  <h3>Host &amp; Client WinRM Setup Scripts</h3>
+                </div>
+                <span class="badge badge-sky">Port 5985</span>
+              </div>
+              <p class="muted">Download &amp; run <strong>Setup_Client.bat</strong> as Administrator on each client PC. It auto-fetches <code>Setup_Client.ps1</code> from this Host PC, enables WinRM Port <code>5985</code> + <code>deployadmin</code>, and registers the client&apos;s live IP back to DSP.</p>
+              <div id="onboard-host-summary" class="summary-list" style="margin:10px 0;">Loading host details...</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <a class="btn btn-primary-cta btn-sm" href="/api/lan/onboarding/download/Setup_Client.bat">⬇ 1-Click Setup_Client.bat</a>
+                <a class="btn btn-sky btn-sm" href="/api/lan/onboarding/download/Setup_Client.ps1">⬇ Setup_Client.ps1</a>
+                <a class="btn btn-outline btn-sm" href="/api/lan/onboarding/download/Setup_Host.ps1">⬇ Setup_Host.ps1</a>
+                <a class="btn btn-outline btn-sm" href="/api/lan/onboarding/download/Launch_Remote_Deployer.bat">⬇ Launch_Remote_Deployer.bat</a>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="head-with-icon">
+                  <span class="head-glyph icon-purple">📜</span>
+                  <h3>Preconfigured Script Preview</h3>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-outline btn-sm" onclick="previewOnboardingScript('Setup_Client.ps1')">Client</button>
+                  <button class="btn btn-outline btn-sm" onclick="previewOnboardingScript('Setup_Host.ps1')">Host</button>
+                </div>
+              </div>
+              <pre id="onboard-preview" class="code-box" style="max-height:300px;margin-top:8px;">Loading...</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="lan-tab-history" class="lan-tab">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-purple">🕘</span>
+                <h3>Previous WinRM Deployment &amp; Installation Reports</h3>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="loadLanHistory()">🔄 Refresh</button>
+            </div>
+            <div id="lan-history-list" class="summary-list" style="margin-top:10px;">Loading history...</div>
+          </div>
+        </div>
+
+        <div id="lan-tab-settings" class="lan-tab">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-peach">⚙️</span>
+                <h3>PowerShell WinRM &amp; Hub Settings</h3>
+              </div>
+              <span class="badge badge-peach">Local Persistence</span>
+            </div>
+            <div class="form-group" style="margin-top:10px;">
+              <label>Deployment Hub Directory (Software, VMs, Clients, Manifests)</label>
+              <input id="set-hub-dir" type="text" placeholder="D:\DeployShare" />
+            </div>
+            <div class="dest-grid">
+              <div class="form-group">
+                <label>WinRM Port</label>
+                <input id="set-winrm-port" type="number" value="5985" />
+              </div>
+              <div class="form-group">
+                <label>WinRM Authentication</label>
+                <select id="set-winrm-auth">
+                  <option value="Auto">Auto (Basic → Negotiate)</option>
+                  <option value="Basic">Basic (Setup_Client.ps1 default)</option>
+                  <option value="Negotiate">Negotiate / NTLM</option>
+                  <option value="Default">Default</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Authorized Subnets (comma-separated CIDR, empty = local interfaces)</label>
+              <input id="set-subnets" type="text" placeholder="e.g. 192.168.1.0/24 (empty = local interfaces)" />
+            </div>
+            <div class="form-group">
+              <label>Max Concurrent WinRM Workers</label>
+              <input id="set-workers" type="number" min="1" max="16" value="4" />
+            </div>
+            <label class="chk" style="margin-bottom:12px;"><input type="checkbox" id="set-sha256" checked /> Verify transferred files with remote SHA-256 checksum</label>
+            <button class="btn btn-primary-cta" onclick="saveLanSettings()">Save Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEE OTHER DETAILS VIEWS -->
+      <section id="view-malware-lab" class="view">
+        <div class="lab-pipeline-ribbon">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="head-glyph icon-sky">🛡️</span>
+            <div>
+              <strong style="font-size:0.86rem;">Real-Time Packet &amp; Device Malware Inspector</strong>
+              <div style="font-size:0.75rem;color:var(--muted);">Inspect real packets from your network adapter or offline Wireshark <code>.pcap</code> captures through the Dual-Layer ML engine.</div>
+            </div>
+          </div>
+          <div class="lab-step-pills">
+            <span class="badge badge-sky">1. Capture Real Host / LAN</span>
+            <span class="badge badge-purple">2. Or Scan .PCAP File</span>
+            <span class="badge badge-mint">→ 3. ML Traffic Verdict</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-row kpi-sky">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-sky">🖥️</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Monitored Targets</span>
+                <div class="kpi-val" id="lab-kpi-hosts">0</div>
+                <div class="kpi-sub">Live LAN endpoints</div>
+              </div>
+            </div>
+            <span class="badge badge-sky">Scapy Ready</span>
+          </div>
+          <div class="kpi-card kpi-row kpi-purple">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-purple">🧬</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Dual-Layer Funnel</span>
+                <div class="kpi-val">12D</div>
+                <div class="kpi-sub">IsoForest L1 + RF/HistGBM</div>
+              </div>
+            </div>
+            <span class="badge badge-purple">EMA 0.25</span>
+          </div>
+          <div class="kpi-card kpi-row kpi-mint">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-mint">🎯</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Holdout ROC-AUC</span>
+                <div class="kpi-val" id="lab-kpi-auc">0.9639</div>
+                <div class="kpi-sub">UNSW-NB15 + IoT-23</div>
+              </div>
+            </div>
+            <span class="badge badge-mint">0.06 ms</span>
+          </div>
+          <div class="kpi-card kpi-row kpi-coral">
+            <div class="kpi-left">
+              <span class="kpi-icon-box icon-coral">🦠</span>
+              <div class="kpi-text-col">
+                <span class="kpi-title">Active ML Threats</span>
+                <div class="kpi-val" id="lab-kpi-threats">0</div>
+                <div class="kpi-sub">Real detected anomalies</div>
+              </div>
+            </div>
+            <span class="badge badge-coral">Live Funnel</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-mint">📡</span>
+                <div>
+                  <h3>1. Live Network &amp; Device Capture</h3>
+                  <div class="lab-card-sub">Sniff real wire traffic for 5 seconds on your primary network card (full LAN or single host).</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="watcher-status-pill" class="badge badge-sky">Watch: Off</span>
+                <span class="badge badge-mint">100% Real Packets</span>
+              </div>
+            </div>
+            <div class="sim-step-label">Network Interface to Sniff</div>
+            <div class="lan-nic-chip">
+              <span>🌐</span>
+              <select id="live-cap-iface" title="Select which network interface & subnet to capture live packets from"></select>
+            </div>
+            <div class="sim-step-label">Device Filter (Optional)</div>
+            <div class="lan-nic-chip" style="margin-bottom:12px;">
+              <span>🎯</span>
+              <select id="live-cap-target" title="Capture all LAN traffic or filter to one specific device">
+                <option value="">All LAN Devices (Full Interface Sniff)</option>
+              </select>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-watcher-toggle" class="btn btn-outline btn-sm" onclick="toggleWatcher()">🟢 Start Live Watch</button>
+              <button id="btn-live-cap" class="btn btn-primary-cta" onclick="runLiveCapture()">📡 Capture 5s Live</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-sky">📁</span>
+                <div>
+                  <h3>2. Offline Packet Capture (.PCAP / .PCAPNG)</h3>
+                  <div class="lab-card-sub">Analyze any saved Wireshark or tcpdump capture through the 12-feature ML pipeline.</div>
+                </div>
+              </div>
+              <span class="badge badge-sky">Real File Forensics</span>
+            </div>
+            <div id="pcap-drop-zone" class="drop-zone" style="margin-bottom:0;padding:24px 16px;">
+              <div id="pcap-file-label">📂 Drop a Wireshark <code>.pcap</code> / <code>.pcapng</code> file here, or click Browse</div>
+              <div class="drop-actions">
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('pcap-file').click()">Browse .PCAP File</button>
+                <button id="btn-analyze-pcap" class="btn btn-primary-cta btn-sm" onclick="uploadPcap()">🔍 Scan PCAP File</button>
+              </div>
+              <input type="file" id="pcap-file" accept=".pcap,.pcapng,.cap" hidden onchange="updatePcapLabel(this.files)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <div class="card-head">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-purple">🔬</span>
+              <div>
+                <h3>3. Traffic Detection Verdict &amp; Baseline</h3>
+                <div class="lab-card-sub">Classification result, AI class confidence, and observed packet rates vs normal device baseline.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <a id="btn-download-pcap" class="btn btn-sky btn-sm" href="#" download style="display:none;text-decoration:none;">💾 Download .PCAP</a>
+              <button type="button" id="btn-toggle-raw-json" class="btn btn-outline btn-sm" onclick="toggleLabRawJson()">&lt;/&gt; Raw JSON</button>
+              <span id="lab-verdict-badge" class="badge badge-peach">Awaiting Capture</span>
+            </div>
+          </div>
+          <div id="lab-summary-cards" class="kpi-grid" style="margin-bottom:12px;display:none;"></div>
+          <div id="lab-chart-panel" class="lab-prob-box" style="margin-bottom:12px;display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div>
+                <strong id="lab-chart-title" style="font-size:0.82rem;">Live Capture Packet Timeline</strong>
+                <span id="lab-chart-sub" style="font-size:0.74rem;color:var(--muted);margin-left:8px;"></span>
+              </div>
+              <div id="lab-proto-pills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+            <svg id="lab-traffic-svg" viewBox="0 0 680 128" style="width:100%;height:128px;display:block;overflow:visible;"></svg>
+          </div>
+          <div id="lab-results-table-wrap" class="table-wrap" style="margin-bottom:12px;display:none;"></div>
+          <div class="lab-verdict-split">
+            <div id="lab-prob-panel" class="lab-prob-box">
+              <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">AI Classification Confidence</div>
+              <div class="muted" style="margin:0;">Run a 5s Live Capture or scan a <code>.pcap</code> file above to view class probabilities across all 5 traffic categories.</div>
+            </div>
+            <div id="lab-insight-panel" class="lab-insight-box">
+              <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">Traffic Explanation &amp; Normal Baseline</div>
+              <div class="muted" style="margin:0;">No capture scanned yet. Pick your adapter/device in Card 1 and click <strong>Capture 5s Live</strong>, or scan a Wireshark capture in Card 2.</div>
+            </div>
+          </div>
+          <div id="lab-raw-json-wrap" class="lab-raw-json-wrap hidden">
+            <pre id="lab-output" class="code-box" style="max-height:240px;">Run a live capture or PCAP scan to inspect raw telemetry.</pre>
+          </div>
+        </div>
+
+        <details class="card" id="ml-selftest-drawer" style="margin-top:14px;">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.84rem;display:flex;align-items:center;justify-content:space-between;list-style:none;">
+            <span>🧪 Offline ML Classifier Stress-Test (Synthetic Benchmark Presets — Does Not Scan Real LAN IPs)</span>
+            <span class="badge badge-peach">Developer Self-Test</span>
+          </summary>
+          <div style="margin-top:12px;">
+            <div class="sim-step-label">Synthetic Benchmark Class Preset (Evaluated against RFC5737 test IP 198.51.100.10)</div>
+            <div class="lan-nic-chip" style="margin-bottom:8px;">
+              <span>🧬</span>
+              <select id="sim-ip">
+                <option value="198.51.100.10">Benchmark Vector — Workstation / PC (198.51.100.10)</option>
+              </select>
+            </div>
+            <div class="sim-preset-grid" id="sim-preset-grid">
+              <button class="sim-preset-card op-coral active" onclick="selectAttackProfile('BOTNET_C2_MIRAI', this)">
+                <span class="lan-op-ic icon-coral" style="width:28px;height:28px;font-size:14px;">🤖</span>
+                <strong>Mirai C2</strong>
+                <small>Botnet Benchmark</small>
+              </button>
+              <button class="sim-preset-card op-cream" onclick="selectAttackProfile('NETWORK_SCANNING', this)">
+                <span class="lan-op-ic icon-cream" style="width:28px;height:28px;font-size:14px;">🔍</span>
+                <strong>Port Scan</strong>
+                <small>Recon Benchmark</small>
+              </button>
+              <button class="sim-preset-card op-purple" onclick="selectAttackProfile('DOS_DDOS', this)">
+                <span class="lan-op-ic icon-purple" style="width:28px;height:28px;font-size:14px;">🌊</span>
+                <strong>DoS / DDoS</strong>
+                <small>Flood Benchmark</small>
+              </button>
+              <button class="sim-preset-card op-sky" onclick="selectAttackProfile('BRUTE_FORCE', this)">
+                <span class="lan-op-ic icon-sky" style="width:28px;height:28px;font-size:14px;">🔑</span>
+                <strong>Brute Force</strong>
+                <small>Auth Benchmark</small>
+              </button>
+              <button class="sim-preset-card op-mint" onclick="selectAttackProfile('NORMAL', this)">
+                <span class="lan-op-ic icon-mint" style="width:28px;height:28px;font-size:14px;">✅</span>
+                <strong>Normal</strong>
+                <small>Clean Benchmark</small>
+              </button>
+            </div>
+            <input type="hidden" id="sim-profile" value="BOTNET_C2_MIRAI" />
+            <div class="sim-action-bar">
+              <div id="sim-scenario-hint" class="sim-scenario-hint">🤖 <strong>Mirai C2 Benchmark:</strong> Synthetic C2 vector (~8,500 pkts/min &amp; 75 destinations) for verifying ML recall.</div>
+              <button id="btn-run-sim" class="btn btn-primary-cta" onclick="runSimulation()">⚡ Run Benchmark Vector</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="view-topology" class="view">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-sky">
+            <div class="kpi-head"><span class="kpi-icon-box icon-sky">🌐</span><span class="kpi-title">Active L2 Subnet</span></div>
+            <div class="kpi-val" id="topo-kpi-subnet" style="font-size:1.35rem;">Auto</div>
+            <div class="kpi-sub">Scoped local broadcast domain</div>
+          </div>
+          <div class="kpi-card kpi-mint">
+            <div class="kpi-head"><span class="kpi-icon-box icon-mint">📡</span><span class="kpi-title">Default Gateway</span></div>
+            <div class="kpi-val" id="topo-kpi-gw" style="font-size:1.35rem;">-</div>
+            <div class="kpi-sub">OS routing table uplink</div>
+          </div>
+          <div class="kpi-card kpi-cream">
+            <div class="kpi-head"><span class="kpi-icon-box icon-cream">🖥️</span><span class="kpi-title">Real Discovered Nodes</span></div>
+            <div class="kpi-val" id="topo-kpi-hosts">0</div>
+            <div class="kpi-sub">Scapy ARP + SendARP verified</div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-head"><span class="kpi-icon-box icon-purple">🛣️</span><span class="kpi-title">Measured L3 Hops</span></div>
+            <div class="kpi-val" id="topo-kpi-hops">0</div>
+            <div class="kpi-sub">Click Trace L3 Uplink to probe</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-peach">🕸️</span>
+              <div>
+                <h3>Logical L2 Broadcast &amp; L3 Uplink Topology</h3>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div class="legend">
+                <span><span class="dot dot-ocean"></span>This Host</span>
+                <span><span class="dot dot-teal"></span>Normal</span>
+                <span><span class="dot dot-cream"></span>Stealth / LAA</span>
+                <span><span class="dot dot-coral"></span>High Risk</span>
+                <span><span class="dot dot-purple"></span>Quarantined</span>
+              </div>
+              <button id="btn-trace-l3" class="btn btn-primary-cta btn-sm" onclick="traceL3Uplink()">🔍 Trace L3 Uplink</button>
+            </div>
+          </div>
+          <div id="topo-scope-note" class="topo-scope-note">
+            <span><strong>Discovery Scope:</strong> Showing real ARP-discovered hosts inside your active L2 subnet. Physical switch-to-switch cabling requires managed switch SNMP / LLDP; click <strong>Trace L3 Uplink</strong> to probe routed hops above your gateway.</span>
+          </div>
+          <div class="topo-canvas-wrap">
+            <svg id="topology-svg" viewBox="0 0 1000 470" class="topo-svg"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-ml-metrics" class="view">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-sky">
+            <div class="kpi-head"><span class="kpi-icon-box icon-sky">📚</span><span class="kpi-title">Training Flows</span></div>
+            <div class="kpi-val" id="ml-kpi-train">-</div>
+            <div class="kpi-sub">UNSW-NB15 + IoT-23 calibration</div>
+          </div>
+          <div class="kpi-card kpi-cream">
+            <div class="kpi-head"><span class="kpi-icon-box icon-cream">🧪</span><span class="kpi-title">Holdout Test Flows</span></div>
+            <div class="kpi-val" id="ml-kpi-test">-</div>
+            <div class="kpi-sub">Unseen evaluation split</div>
+          </div>
+          <div class="kpi-card kpi-mint">
+            <div class="kpi-head"><span class="kpi-icon-box icon-mint">🎯</span><span class="kpi-title">Level 2 OvR ROC-AUC</span></div>
+            <div class="kpi-val" id="ml-kpi-auc">-</div>
+            <div class="kpi-sub">RF(200) + HistGBM(300) ensemble</div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-head"><span class="kpi-icon-box icon-purple">⚡</span><span class="kpi-title">Inference Latency</span></div>
+            <div class="kpi-val" id="ml-kpi-lat">-</div>
+            <div class="kpi-sub">Average per-flow evaluation</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-sky">📈</span>
+                <h3>Dataset &amp; Model Performance</h3>
+              </div>
+              <span class="badge badge-sky">Dual-Layer Funnel</span>
+            </div>
+            <div id="ml-metrics-box" class="summary-list" style="margin-top:6px;">Loading...</div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-mint">🎯</span>
+                <h3>Top Feature Importances (12D)</h3>
+              </div>
+              <span class="badge badge-mint">Random Forest Split</span>
+            </div>
+            <div id="feature-imp-box" class="summary-list" style="margin-top:6px;">Loading...</div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:14px;">
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-purple">📋</span>
+                <h3>Per-Class Test Metrics</h3>
+              </div>
+              <span class="badge badge-purple">5 Attack Classes</span>
+            </div>
+            <div id="per-class-box" class="table-wrap" style="margin-top:6px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="head-with-icon">
+                <span class="head-glyph icon-peach">🔢</span>
+                <h3>5×5 Confusion Matrix</h3>
+              </div>
+              <span class="badge badge-peach">Diagonal Highlighted</span>
+            </div>
+            <div id="confusion-box" class="table-wrap" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-quarantine" class="view">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-cream">
+            <div class="kpi-head"><span class="kpi-icon-box icon-cream">🛡️</span><span class="kpi-title">SDN Enforcement Mode</span></div>
+            <div class="kpi-val" id="aud-kpi-mode" style="font-size:1.35rem;">Dry-Run</div>
+            <div class="kpi-sub">Standards-compliant REST control</div>
+          </div>
+          <div class="kpi-card kpi-coral">
+            <div class="kpi-head"><span class="kpi-icon-box icon-coral">🔒</span><span class="kpi-title">Quarantined (VLAN 999)</span></div>
+            <div class="kpi-val" id="aud-kpi-qcount">0</div>
+            <div class="kpi-sub">Currently sinkholed MACs</div>
+          </div>
+          <div class="kpi-card kpi-sky">
+            <div class="kpi-head"><span class="kpi-icon-box icon-sky">📜</span><span class="kpi-title">Audit Trail Events</span></div>
+            <div class="kpi-val" id="aud-kpi-total">0</div>
+            <div class="kpi-sub">Immutable log entries</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-purple">⚙️</span>
+              <div>
+                <h3>Active Quarantine Policy &amp; Containment</h3>
+                <div class="sub">Configure automated risk containment, optional Windows Firewall IP blocking, and Wake-on-LAN</div>
+              </div>
+            </div>
+            <span id="qpol-status-badge" class="badge badge-cream">Manual Policy</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="qpol-auto" />
+              Auto-Quarantine High-Risk Hosts
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;">
+              Risk Threshold:
+              <input type="number" id="qpol-threshold" min="50" max="99" step="1" value="80" style="width:70px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;" />
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;">
+              <input type="checkbox" id="qpol-ml-only" checked />
+              Require Confirmed ML Attack
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.86rem;cursor:pointer;">
+              <input type="checkbox" id="qpol-fw" />
+              OS Firewall IP Block (<code>netsh</code>)
+            </label>
+            <button id="btn-save-qpol" class="btn btn-primary-cta btn-sm" onclick="saveQuarantinePolicy()">💾 Save Policy</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-coral">🔒</span>
+              <h3>Currently Quarantined Endpoints</h3>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()">🔄 Refresh</button>
+          </div>
+          <div id="quarantined-devices-list" class="summary-list">
+            <div class="alert-ok">No devices are currently quarantined in VLAN 999.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-sky">🗄️</span>
+              <div>
+                <h3>Persisted Scan &amp; Alert History (SQLite)</h3>
+                <div class="sub">Saved in <code>data/dsp_history.db</code> across restarts • Exportable to CSV &amp; Printable PDF</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span id="history-known-badge" class="badge badge-sky">0 known MACs</span>
+              <a class="btn btn-outline btn-sm" href="/api/export/devices.csv" download>📥 Devices CSV</a>
+              <a class="btn btn-outline btn-sm" href="/api/export/alerts.csv" download>📥 Alerts CSV</a>
+              <a class="btn btn-primary-cta btn-sm" href="/api/export/report?print=1" target="_blank">🖨️ Security Report (PDF)</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">Recent Discovery Scans</div>
+              <div id="history-scans-list" class="summary-list"></div>
+            </div>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">Persisted Security Alerts</div>
+              <div id="history-alerts-list" class="summary-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="head-with-icon">
+              <span class="head-glyph icon-coral">📜</span>
+              <h3>SDN Quarantine Audit Log</h3>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()">🔄 Refresh</button>
+            </div>
+          </div>
+          <div id="audit-structured-list" class="summary-list" style="margin-bottom:12px;"></div>
+          <details class="raw-toggle" open>
+            <summary>Raw Compliance Log (<code>logs/quarantine_audit.log</code>)</summary>
+            <pre id="audit-log-box" class="code-box" style="margin-top:8px;">No quarantine actions recorded yet.</pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="modal-title">Details</h2>
+        <button class="btn-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=17"></script>
+</body>
+</html>
